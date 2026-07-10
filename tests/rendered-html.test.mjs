@@ -40,6 +40,9 @@ test("ships the resume and social card without starter assets", async () => {
   assert.match(page, /min-height: 100svh/);
   assert.match(page, /minmax\(min\(340px, 100%\), 1fr\)/);
   assert.match(page, /@media \(hover: hover\) and \(pointer: fine\)/);
+  assert.match(page, /mobile-nav-row/);
+  assert.match(page, /\.hero \{ min-height: auto; padding-top: clamp\(140px, 15vh, 180px\)/);
+  assert.doesNotMatch(page, /contact-card|minHeight: "620px"/);
   assert.match(layout, /index:\s*true/);
   assert.match(layout, /images:\s*\[\{ url: "\/og\.png"/);
   await assert.rejects(access(new URL("../app/_sites-preview/SkeletonPreview.tsx", import.meta.url)));

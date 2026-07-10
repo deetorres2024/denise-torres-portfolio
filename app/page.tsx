@@ -495,7 +495,7 @@ export default function Portfolio() {
         }
         .hero { min-height: 100vh; min-height: 100svh; }
         .responsive-grid { grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); }
-        .contact-card { padding: 32px; }
+        .mobile-nav-items { display: none; }
 
         @media (hover: hover) and (pointer: fine) {
           a:hover { opacity: 0.8; }
@@ -506,10 +506,16 @@ export default function Portfolio() {
         }
 
         @media (max-width: 640px) {
-          .site-nav { padding: 14px 16px !important; align-items: flex-start !important; gap: 12px; }
-          .nav-items { gap: 8px 12px !important; justify-content: flex-end; max-width: calc(100% - 32px); }
-          .nav-link { font-size: 9px; letter-spacing: 1px; }
-          .contact-card { padding: 20px; }
+          .site-nav { padding: 14px 16px 10px !important; align-items: stretch !important; gap: 2px !important; }
+          .nav-items { display: none !important; }
+          .mobile-nav-items { display: flex; flex-direction: column; align-items: center; }
+          .mobile-nav-row { display: flex; justify-content: center; align-items: center; gap: 16px; width: 100%; }
+          .mobile-nav-row .nav-link { display: inline-flex; align-items: center; min-height: 32px; font-size: 9px; letter-spacing: 1px; }
+        }
+
+        @media (min-width: 641px) {
+          .hero { min-height: auto; padding-top: clamp(140px, 15vh, 180px) !important; padding-bottom: 40px !important; }
+          .competencies-section { padding-top: 40px !important; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -539,6 +545,23 @@ export default function Portfolio() {
             }}>{s}</button>
           ))}
           <a className="nav-link" href="/Denise-Torres-Resume-2026.pdf" download>Resume</a>
+        </div>
+        <div className="mobile-nav-items" aria-label="Mobile navigation">
+          <div className="mobile-nav-row">
+            {["Competencies", "Projects", "Apps"].map(s => (
+              <button key={s} className="nav-link" onClick={() => {
+                document.getElementById(s.toLowerCase())?.scrollIntoView({ behavior: "smooth" });
+              }}>{s}</button>
+            ))}
+          </div>
+          <div className="mobile-nav-row">
+            {["Infrastructure", "Stack", "Contact"].map(s => (
+              <button key={s} className="nav-link" onClick={() => {
+                document.getElementById(s.toLowerCase())?.scrollIntoView({ behavior: "smooth" });
+              }}>{s}</button>
+            ))}
+            <a className="nav-link" href="/Denise-Torres-Resume-2026.pdf" download>Resume</a>
+          </div>
         </div>
       </nav>
 
@@ -627,7 +650,7 @@ export default function Portfolio() {
       </section>
 
       {/* ── Core Competencies ── */}
-      <section id="competencies" style={{ padding: "80px 32px", maxWidth: "900px", margin: "0 auto" }}>
+      <section id="competencies" className="competencies-section" style={{ padding: "80px 32px", maxWidth: "900px", margin: "0 auto" }}>
         <SectionLabel>Core Competencies</SectionLabel>
         <div className="responsive-grid" style={{ display: "grid", gap: "20px" }}>
           {COMPETENCIES.map((competency) => <CompetencyCard key={competency.title} competency={competency} />)}
@@ -698,17 +721,12 @@ export default function Portfolio() {
         <p style={{ fontSize: "14px", lineHeight: 1.7, color: COLORS.textMuted, margin: "0 auto 40px", maxWidth: "640px" }}>
           Whether you're scoping a contract build, an operations role, or an automation audit, the conversation starts with a 30-minute call. If it's a fit, we'll know quickly.
         </p>
-        <div className="contact-card" style={{
-          backgroundColor: COLORS.card, border: `1px solid ${COLORS.border}`, borderRadius: "4px",
-          width: "100%", maxWidth: "100%", minHeight: "620px", display: "flex", alignItems: "center", justifyContent: "center",
-        }}>
-          <a href="https://calendar.app.google/JE6vugTzXoDWv8cx9" target="_blank" rel="noopener noreferrer" style={{
-            padding: "12px 28px", fontSize: "12px", letterSpacing: "2px", textTransform: "uppercase",
-            fontFamily: "'JetBrains Mono', monospace", color: COLORS.bg, backgroundColor: COLORS.accent,
-            borderRadius: "2px", fontWeight: 600, display: "inline-block",
-          }}>Book a Call.</a>
-        </div>
-        <div style={{ display: "flex", justifyContent: "center", gap: "32px", flexWrap: "wrap", marginTop: "20px" }}>
+        <a href="https://calendar.app.google/JE6vugTzXoDWv8cx9" target="_blank" rel="noopener noreferrer" style={{
+          padding: "12px 28px", fontSize: "12px", letterSpacing: "2px", textTransform: "uppercase",
+          fontFamily: "'JetBrains Mono', monospace", color: COLORS.bg, backgroundColor: COLORS.accent,
+          borderRadius: "2px", fontWeight: 600, display: "inline-block",
+        }}>Book a Call.</a>
+        <div style={{ display: "flex", justifyContent: "center", gap: "32px", flexWrap: "wrap", marginTop: "32px" }}>
           <a href="mailto:deetorres.tech@gmail.com" style={{ fontSize: "13px", fontFamily: "'JetBrains Mono', monospace", color: COLORS.accent }}>deetorres.tech@gmail.com</a>
           <a href="https://www.linkedin.com/in/torres-solutions" target="_blank" rel="noopener noreferrer" style={{ fontSize: "13px", fontFamily: "'JetBrains Mono', monospace", color: COLORS.accent }}>LinkedIn</a>
         </div>
