@@ -153,6 +153,116 @@ const SYSTEMS = [
   },
 ];
 
+const SERVICES = [
+  {
+    name: "Command Center",
+    subhead: "Your startup's entire operation, structured in Notion. Tasks, owners, milestones, and decisions in one system of record.",
+    body: "Early teams don't fail for lack of vision; they fail because nobody can see who's doing what by when. I build the operating layer that fixes that: a Notion workspace architected around your actual workstreams, with companion databases for the things that always get lost (decisions, vendors, assets, contacts), a weekly milestone cadence, and documentation so the system survives without me.",
+    lists: [
+      {
+        label: "What's included",
+        items: [
+          "Operations audit: how work actually moves through your team today",
+          "Workspace architecture: pillars mapped to your real workstreams, task system with owners and priorities",
+          "Companion databases scoped to what your team loses track of",
+          "Weekly milestone cadence and review ritual, installed and rehearsed with your team",
+          "Written runbook and a recorded walkthrough",
+        ],
+      },
+    ],
+    timeline: "2 to 3 weeks",
+    proof: "I run this system live for a pre-launch consumer health startup: a 200+ task workspace across 9 pillars with 5 companion databases, coordinating a developer, designer, junior contributors, and medical and legal advisors against weekly milestones.",
+  },
+  {
+    name: "The Outreach Engine",
+    subhead: "Scraped from public data, AI-qualified, human-verified, loaded and ready to send.",
+    body: "Buying lead lists gets you names. This gets you the right ones. I build a pipeline that pulls a public directory or data source, reads each prospect's actual website, and uses AI to judge whether they genuinely fit your criteria rather than just matching keywords. Anything the system isn't sure about goes to human review instead of a guess. You get a clean, verified list; if you want it, I also build the sending side.",
+    lists: [
+      {
+        label: "Core scope: the qualified list",
+        items: [
+          "Source identification and full pull of the relevant public data",
+          "AI classification against your real qualification criteria, not keywords",
+          "Human review on every uncertain record",
+          "Clean delivery in your format of choice (CRM, sheet, database)",
+          "Optional recurring refresh that runs unattended and reports back to your workspace",
+        ],
+      },
+      {
+        label: "Extended scope: outreach-ready infrastructure",
+        items: [
+          "Dedicated sending domain with full email authentication (SPF, DKIM, DMARC)",
+          "Mailbox warm-up",
+          "Segmented send lists built from the qualified data",
+        ],
+      },
+    ],
+    timeline: "core list in 2 to 3 weeks depending on volume; extended scope quoted at discovery",
+    proof: "For a pre-launch health platform, this pipeline narrowed 65,000+ national provider records to 6,000+ qualified specialists in about one week, replacing a review workstream the project plan had scoped at roughly 13 weeks. The recurring refresh still runs nightly, unattended. I also built the full sending infrastructure behind it, including a 706-practice segmented pilot list.",
+  },
+  {
+    name: "The Monday Report",
+    subhead: "Your numbers land Monday morning. Nobody chases them.",
+    body: "If your reporting depends on people remembering to type numbers into a shared spreadsheet, you don't have reporting; you have hope. I replace that with a controlled intake (a form your team can't break), validated routing to the right place every time, and a scheduled consolidation that sweeps everything into one report on a timer. When something fails, you get an alert with the offending submission attached, not a silent gap you discover a week later.",
+    lists: [
+      {
+        label: "What's included",
+        items: [
+          "Controlled input surface replacing direct spreadsheet entry",
+          "Validated routing with protection for your existing formulas and calculations",
+          "Scheduled consolidation into a single reporting view",
+          "Flexible input parsing so inconsistent human entry doesn't break the pipeline",
+          "Failure alerts with the exact payload that caused them",
+          "Documentation and team walkthrough",
+        ],
+      },
+    ],
+    timeline: "about 2 weeks",
+    proof: "Built and ran this for a multi-venue operation: nightly submissions from 11+ venues routed automatically, with a Monday 6AM consolidation that eliminated manual reconciliation entirely.",
+  },
+  {
+    name: "Zero Hand-Entry",
+    subhead: "Unstructured emails, messages, and forms, parsed into your system of record. Nothing typed by hand again.",
+    body: "Information arrives messy: forwarded emails, chat messages, spreadsheet dumps. Someone on your team retypes it all into the real system, and errors ride along. I build an AI intake layer that parses those batches into structured records, shows you a preview of exactly what it wants to write, and only writes after you confirm. It works from a hard allowlist of what it's permitted to touch, and when something is ambiguous it asks instead of guessing.",
+    lists: [
+      {
+        label: "What's included",
+        items: [
+          "Intake agent configured for your sources and your system of record",
+          "Preview-and-confirm gate before anything is written",
+          "Hard allowlist of writable fields; protected areas the system cannot touch",
+          "Duplicate detection and ask-never-guess rules for ambiguity",
+          "Documentation and team walkthrough",
+        ],
+      },
+    ],
+    timeline: "2 to 3 weeks",
+    proof: "My intake agent for a multi-venue event operation reduced manual data entry from hours to minutes per batch, writing into a complex multi-tab calendar with protected regions the system was never permitted to modify.",
+  },
+  {
+    name: "Agentic OS: Configuration + Install",
+    badge: "FLAGSHIP",
+    subhead: "An AI operating layer for your business, installed on the tools you already use, documented so your team runs it.",
+    body: "This is the full engagement. Instead of one automation, I install an operating system: AI agents connected to your real tools (Google Workspace, Notion, your data), scoped to what they're allowed to do, with a dashboard your team actually uses. It starts with a structured discovery session that maps your domains, workflows, and highest-leverage automations; it ends with a documented handoff, not a dependency on me.",
+    lists: [
+      {
+        label: "How it works",
+        ordered: true,
+        items: [
+          { lead: "Discovery.", rest: " A structured deep-dive session plus a 33-question intake maps your domains, workflows, and where the time actually leaks." },
+          { lead: "Knowledge base.", rest: " Your business context, structured so the AI layer works from your reality, not generic assumptions." },
+          { lead: "Scope.", rest: " A written engagement plan prioritized by my blast radius and reversibility framework: low-risk, high-leverage automations first." },
+          { lead: "Dashboard.", rest: " A simple interface for your team; buttons, not prompts." },
+          { lead: "Install.", rest: " Agents and automations connected to your live tools, with scoped permissions and human-in-the-loop gates where errors are expensive." },
+          { lead: "Handoff.", rest: " Runbook, training materials, and a walkthrough. You own the system." },
+        ],
+      },
+    ],
+    timeline: "typically 4 to 6 weeks from discovery to handoff, scoped per engagement",
+    proof: "This is the same architecture I run my own operation on, and the same discipline behind the production systems above: 8+ automation systems shipped for a 500+ event, multi-venue operation, and delivery infrastructure for a pre-launch health platform, including an unattended pipeline that runs nightly under my self-hosted agent runner.",
+  },
+];
+
 const ALL_TECH = [
   "Python", "JavaScript", "TypeScript", "React", "React Native",
   "Flask", "Express.js", "Node.js", "Expo",
@@ -450,6 +560,96 @@ function OpsCard({ item, index }) {
   );
 }
 
+function ServiceCard({ service, index }) {
+  const labelStyle = {
+    fontSize: "10px", fontWeight: 700, letterSpacing: "2px", textTransform: "uppercase",
+    color: COLORS.accent, marginBottom: "10px", fontFamily: "'JetBrains Mono', monospace",
+  };
+  return (
+    <div style={{
+      backgroundColor: COLORS.card,
+      border: `1px solid ${COLORS.border}`,
+      borderRadius: "4px",
+      padding: "32px",
+      animation: `fadeSlideIn 0.6s ease ${index * 0.1}s both`,
+    }}>
+      {service.badge && (
+        <div style={{ marginBottom: "16px" }}>
+          <Badge text={service.badge} color={COLORS.accent} />
+        </div>
+      )}
+
+      <h3 style={{
+        fontSize: "22px", fontWeight: 600, color: COLORS.text, margin: "0 0 10px 0",
+        fontFamily: "'Cormorant Garamond', serif", letterSpacing: "0.5px",
+      }}>{service.name}</h3>
+
+      <p style={{
+        fontSize: "14px", lineHeight: 1.6, color: COLORS.textMuted, fontStyle: "italic",
+        margin: "0 0 18px 0",
+      }}>{service.subhead}</p>
+
+      <p style={{ fontSize: "14px", lineHeight: 1.7, color: COLORS.textMuted, margin: "0 0 24px 0" }}>
+        {service.body}
+      </p>
+
+      {service.lists.map((list, li) => (
+        <div key={li} style={{ marginBottom: "24px" }}>
+          <div style={labelStyle}>{list.label}</div>
+          {list.ordered ? (
+            <ol style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "10px", margin: 0, padding: 0 }}>
+              {list.items.map((item, ii) => (
+                <li key={ii} style={{
+                  display: "flex", alignItems: "baseline", gap: "10px",
+                  fontSize: "12px", lineHeight: 1.7, color: COLORS.textMuted,
+                  fontFamily: "'JetBrains Mono', monospace",
+                }}>
+                  <span aria-hidden="true" style={{ flex: "0 0 auto", color: COLORS.accent }}>{ii + 1}.</span>
+                  <span>
+                    <span style={{ color: COLORS.text, fontWeight: 700 }}>{item.lead}</span>{item.rest}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "9px", margin: 0, padding: 0 }}>
+              {list.items.map((item, ii) => (
+                <li key={ii} style={{
+                  display: "flex", alignItems: "baseline", gap: "10px",
+                  fontSize: "12px", lineHeight: 1.7, color: COLORS.textMuted,
+                  fontFamily: "'JetBrains Mono', monospace",
+                }}>
+                  <span aria-hidden="true" style={{ width: "4px", height: "4px", flex: "0 0 4px", backgroundColor: COLORS.accent, alignSelf: "center" }} />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      ))}
+
+      <div style={{ marginBottom: "18px" }}>
+        <div style={labelStyle}>Timeline</div>
+        <p style={{ fontSize: "13px", lineHeight: 1.7, color: COLORS.textMuted, margin: 0 }}>
+          {service.timeline}
+        </p>
+      </div>
+
+      <div style={{ marginBottom: "24px" }}>
+        <div style={labelStyle}>Proof</div>
+        <p style={{ fontSize: "13px", lineHeight: 1.7, color: COLORS.textMuted, margin: 0 }}>
+          {service.proof}
+        </p>
+      </div>
+
+      <a href="https://calendar.app.google/JE6vugTzXoDWv8cx9" target="_blank" rel="noopener noreferrer" style={{
+        fontSize: "12px", letterSpacing: "2px", textTransform: "uppercase",
+        fontFamily: "'JetBrains Mono', monospace", color: COLORS.accent, fontWeight: 600,
+      }}>Book a Call.</a>
+    </div>
+  );
+}
+
 // ── Main ──
 
 export default function Portfolio() {
@@ -539,7 +739,7 @@ export default function Portfolio() {
           color: COLORS.accent, fontFamily: "'JetBrains Mono', monospace",
         }}>DT</span>
         <div className="nav-items" style={{ display: "flex", gap: "24px", flexWrap: "wrap" }}>
-          {["Competencies", "Projects", "Apps", "Infrastructure", "Stack", "Contact"].map(s => (
+          {["Competencies", "Projects", "Services", "Apps", "Infrastructure", "Stack", "Contact"].map(s => (
             <button key={s} className="nav-link" onClick={() => {
               document.getElementById(s.toLowerCase())?.scrollIntoView({ behavior: "smooth" });
             }}>{s}</button>
@@ -548,7 +748,7 @@ export default function Portfolio() {
         </div>
         <div className="mobile-nav-items" aria-label="Mobile navigation">
           <div className="mobile-nav-row">
-            {["Competencies", "Projects", "Apps"].map(s => (
+            {["Competencies", "Projects", "Services", "Apps"].map(s => (
               <button key={s} className="nav-link" onClick={() => {
                 document.getElementById(s.toLowerCase())?.scrollIntoView({ behavior: "smooth" });
               }}>{s}</button>
@@ -665,6 +865,17 @@ export default function Portfolio() {
         </div>
       </section>
 
+      {/* ── Services ── */}
+      <section id="services" style={{ padding: "80px 32px", maxWidth: "900px", margin: "0 auto" }}>
+        <SectionLabel>Services</SectionLabel>
+        <p style={{ fontSize: "14px", lineHeight: 1.8, color: COLORS.textMuted, margin: "0 0 40px", maxWidth: "720px" }}>
+          I package the systems I've already built and run in production into fixed-scope engagements. Every offer below follows the same rules I build by: human-in-the-loop where mistakes are expensive, proven on a small slice before it scales, and documented so your team runs it without me. Scope and pricing depend on your operation; every engagement starts with a discovery call.
+        </p>
+        <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+          {SERVICES.map((s, i) => <ServiceCard key={s.name} service={s} index={i} />)}
+        </div>
+      </section>
+
       {/* ── Apps In Progress ── */}
       <section id="apps" style={{ padding: "80px 32px", maxWidth: "900px", margin: "0 auto" }}>
         <SectionLabel>Product Development · In Progress</SectionLabel>
@@ -719,7 +930,7 @@ export default function Portfolio() {
           color: COLORS.text, marginBottom: "16px",
         }}>Let's build something.</h2>
         <p style={{ fontSize: "14px", lineHeight: 1.7, color: COLORS.textMuted, margin: "0 auto 40px", maxWidth: "640px" }}>
-          Whether you're scoping a contract build, an operations role, or an automation audit, the conversation starts with a 30-minute call. If it's a fit, we'll know quickly.
+          Whether you're scoping one of the services above, a contract build, or an operations role, the conversation starts with a 30-minute call. If it's a fit, we'll know quickly.
         </p>
         <a href="https://calendar.app.google/JE6vugTzXoDWv8cx9" target="_blank" rel="noopener noreferrer" style={{
           padding: "12px 28px", fontSize: "12px", letterSpacing: "2px", textTransform: "uppercase",
