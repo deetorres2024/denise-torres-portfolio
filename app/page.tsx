@@ -30,6 +30,7 @@ const RESEARCH = [
   {
     stage: "Preregistered study",
     title: "Who steers the writing?",
+    preregistration: "https://osf.io/8qpek/overview?view_only=92872c28905546b7a4c2bb5bb174837e",
     text: "When someone writes with AI, does taking more creative direction go hand in hand with a stronger final piece? I preregistered a study on the Open Science Framework and tested the Python analysis with synthetic data. The research question is still open.",
   },
   {
@@ -751,6 +752,10 @@ export default function Portfolio() {
         .research-row { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px; padding: 30px 0; border-top: 1px solid ${COLORS.borderLight}; }
         .research-row h3, .research-intro { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; line-height: 1.18; }
         .research-row h3 { font-size: clamp(24px, 3vw, 30px); }
+        .research-link {
+          display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px;
+          font: 13px/1.5 'JetBrains Mono', monospace; text-decoration: underline; text-underline-offset: 4px;
+        }
         .research-intro { font-size: clamp(30px, 4vw, 42px); max-width: 760px; margin-bottom: 32px; }
         .research-row span { font: 11px/1.6 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 1px; color: ${COLORS.accent}; padding-top: 6px; }
         .research-row p, .training { font-size: 15px; line-height: 1.7; color: ${COLORS.textMuted}; margin-top: 12px; }
@@ -930,7 +935,15 @@ export default function Portfolio() {
         {RESEARCH.map(item => (
           <article className="research-row" key={item.title}>
             <span>{item.stage}</span>
-            <div><h3>{item.title}</h3><p>{item.text}</p></div>
+            <div>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+              {item.preregistration && (
+                <a className="research-link" href={item.preregistration} target="_blank" rel="noopener noreferrer">
+                  View preregistration on OSF
+                </a>
+              )}
+            </div>
           </article>
         ))}
         <p className="training">

@@ -56,6 +56,9 @@ test("portfolio links and public project claims stay in sync", async () => {
   }
   assert.match(html, /id="research"/);
   assert.match(html, /Preregistered study/);
+  const studyLinks = [...html.matchAll(/href="https:\/\/osf\.io\/8qpek\/overview\?view_only=[a-f0-9]{32}"/g)];
+  assert.equal(studyLinks.length, 1);
+  assert.match(html, /View preregistration on OSF/);
   assert.match(html, /For a peptide company/);
   assert.match(html, /shortlisted eight/);
   assert.doesNotMatch(html, /agent-security|65,000\+|65K\+|706-practice|App Releases Shipped/);
