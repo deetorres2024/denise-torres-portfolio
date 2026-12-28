@@ -898,7 +898,7 @@ export default function Portfolio() {
           teams how to use them, check their work and know when to step in.
         </p>
         <p style={{ fontSize: "17px", lineHeight: 1.7, color: COLORS.textMuted, maxWidth: "660px", marginTop: "16px" }}>
-          My background in psychology keeps bringing me back to one question.
+          My background in psychology keeps bringing me back to one question.{" "}
           <a href="#research">What can a person and an AI do together that neither could do alone?</a>
         </p>
 
