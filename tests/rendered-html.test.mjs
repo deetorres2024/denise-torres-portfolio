@@ -47,3 +47,19 @@ test("ships the resume and social card without starter assets", async () => {
   assert.match(layout, /images:\s*\[\{ url: "\/og\.png"/);
   await assert.rejects(access(new URL("../app/_sites-preview/SkeletonPreview.tsx", import.meta.url)));
 });
+
+test("portfolio links and public project claims stay in sync", async () => {
+  const response = await render();
+  const html = await response.text();
+  for (const profile of ["deetorres2024", "e9ventures"]) {
+    assert.ok(html.includes('href="https://github.com/' + profile + '"'));
+  }
+  assert.match(html, /id="research"/);
+  assert.match(html, /Preregistered study/);
+  assert.match(html, /For a peptide company/);
+  assert.match(html, /shortlisted eight/);
+  assert.doesNotMatch(html, /agent-security|65,000\+|65K\+|706-practice|App Releases Shipped/);
+  for (const [, anchor] of html.matchAll(/href="#([^"]+)"/g)) {
+    assert.ok(html.includes('id="' + anchor + '"'), anchor);
+  }
+});

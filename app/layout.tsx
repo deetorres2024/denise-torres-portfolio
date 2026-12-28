@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 const title = "Denise Torres | Operations Leader · AI Automation · Systems Architect";
-const description = "I'm an operator who builds with AI. I take the workflows that drain teams (manual data entry, reporting, intake, bulk updates) and replace them with systems that run themselves: AI agents with human-in-the-loop guardrails, automations built on the tools a business already uses, and reporting that lands on schedule without anyone chasing it. Available for remote roles and contract engagements.";
+const description = "I'm an operator who builds with AI. I co-founded E9 Ventures, develop AI assistants, train teams and study how people collaborate with AI. See my projects, research and GitHub profiles.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://work.deetorres.tech"),
+  metadataBase: new URL("https://denisetorres.netlify.app"),
   title,
   description,
   alternates: {

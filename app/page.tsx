@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 
 import { useState, useEffect } from "react";
@@ -11,8 +10,8 @@ const COLORS = {
   border: "#252525",
   borderLight: "#333333",
   text: "#E8E4DE",
-  textMuted: "#8A8580",
-  textDim: "#5A5550",
+  textMuted: "#AAA49D",
+  textDim: "#99928A",
   accent: "#C8A97E",
   accentDim: "#8B7355",
   accentGlow: "rgba(200, 169, 126, 0.08)",
@@ -22,29 +21,73 @@ const COLORS = {
   purple: "#9B8EC4",
 };
 
+const PROFILES = [
+  { name: "Personal GitHub", url: "https://github.com/deetorres2024" },
+  { name: "E9 Ventures GitHub", url: "https://github.com/e9ventures" },
+];
+
+const RESEARCH = [
+  {
+    stage: "Preregistered study",
+    title: "Who steers the writing?",
+    text: "When someone writes with AI, does taking more creative direction go hand in hand with a stronger final piece? I preregistered a study on the Open Science Framework and tested the Python analysis with synthetic data. The research question is still open.",
+  },
+  {
+    stage: "Exploratory analysis",
+    title: "Can a great conversation produce an average ad?",
+    text: "I reanalyzed data from Ju and Aral’s study of people making ads with AI. I compared how people felt about the collaboration with how independent reviewers rated the ads. Then I gave each team the same number of chances to produce a standout ad and checked how the rankings changed.",
+  },
+  {
+    stage: "Applied evaluation",
+    title: "Could someone else follow every step?",
+    text: "I design software tasks for AI training and explain the decisions as I work. With coding assistance, I built a Python tool to flag missing steps in my walkthroughs. I still rehearse the steps that depend on what someone can see on screen.",
+  },
+];
+
 const PROJECTS = [
   {
+    id: "operations-assistant",
+    title: "An operations assistant that asks before it acts",
+    badge: "E9 Ventures",
+    badgeColor: COLORS.accent,
+    oneLiner: "At E9, I led the build and rollout of a mobile assistant that researches contacts, checks our sales pipeline and drafts follow-ups for review.",
+    problem: "After a meeting, a business card might be all we had to go on. One misread phone number could create a bad contact. A draft could look like a message we had already sent.",
+    design: "I mapped out what the assistant could do on its own and where I needed to see its work. We made the contact editable, checked for duplicates and required the owner’s approval before saving it. I tested the flow on my phone and checked the result in the CRM. A saved contact and an unsent message each get their own status.",
+    stack: ["Claude", "CRM", "Gmail", "Google Calendar"],
+    status: "In use at E9",
+  },
+  {
     id: "femtech",
-    title: "Pre-Launch Femtech Platform Delivery",
-    badge: "CURRENT",
+    title: "From a working prototype to a tested mobile app",
+    badge: "Product delivery",
     badgeColor: COLORS.coral,
-    oneLiner: "Technical project management, operations, and hands-on build execution for a pre-launch consumer health femtech startup building a neutral navigation layer for fertility and reproductive health providers.",
-    problem: "A pre-launch consumer health platform needed to ship its MVP while managing a contractor transition, an unowned iOS build pipeline, no centralized project tracking, and strategic gaps around market expansion. The founding team had vision but no systems to track, prioritize, or unblock work across multiple contributors.",
-    design: "Joined as Technical PM and Operations Lead for a pre-launch consumer health startup, running delivery and operations end to end while building hands-on wherever the team had gaps. Own the system of record: a 200+ task Notion workspace across 9 pillars with 5 companion databases, coordinating the lead developer, designer, junior contributors, and medical and legal advisors against weekly milestones. Took over the iOS release pipeline from an outgoing contractor and shipped 10+ TestFlight releases in the first 10 weeks as primary build operator, covering onboarding, intake routing, partner accounts, and the first functional tools; instituted standing rules like a code-check gate on every commit and written scope sign-off per build. Built and ran an automated pipeline that pulled the national provider registry and used AI to narrow 65,000+ providers to 6,000+ qualified fertility specialists, running across parallel cloud servers to compress a projected 13-week workstream into about one week, with unclear cases held for human review by design. Migrated a 92-video education library to a streaming platform with a rerun-safe Python pipeline. Built the provider outreach infrastructure: dedicated sending domain, email authentication, mailbox warm-up, and a 706-practice pilot list, all sends gated pending counsel review. Delivered strategic briefs, including a 12-section market expansion analysis and a competitive pricing teardown of 4 telehealth incumbents, that informed roadmap decisions.",
-    stack: ["Notion", "Notion MCP", "EAS", "TestFlight", "App Store Connect API", "React Native", "Expo", "Expo Router", "TypeScript", "Zustand", "Python", "Supabase", "PostgreSQL", "AWS EC2", "Hermes", "OpenAI Embeddings", "OpenRouter", "Bunny Stream", "HLS", "Smartlead", "Google Places API", "Scrapling", "Playwright", "Claude Code"],
-    status: "In Progress",
+    oneLiner: "Technical project management, operations and hands-on software delivery for a FemTech platform preparing to launch.",
+    problem: "As the founder revised the product, older specifications still circulated. An AI review could flag a missing feature even when a later decision had removed it. The team needed a reliable way to decide what to build and what to leave alone.",
+    design: "I checked the findings against the founder’s decisions and the working app. I used a central Claude conversation to coordinate research, development and independent review, then tested changes on a phone. I made release decisions and handed off the tested codebase with documentation the next team could use.",
+    stack: ["React Native", "TestFlight", "Notion", "Claude Code", "Codex"],
+    status: "Handed off",
+  },
+  {
+    id: "patient-data",
+    title: "What belongs on a healthcare platform?",
+    badge: "E9 Ventures",
+    badgeColor: COLORS.blue,
+    oneLiner: "For a peptide company, my co-founder and I evaluated 24 platforms and shortlisted eight. We needed to decide which parts of the business to buy software for and which to build ourselves.",
+    problem: "The company wanted an AI-assisted website and chatbot. It also needed a way to handle patient information across intake, clinical review and fulfillment.",
+    design: "We proposed keeping every workflow involving patient data on a HIPAA-compliant platform. E9 would build the public website, a chatbot for general questions and AI automations for work that needed no patient information. A visitor who needed personal help would move into the protected portal.",
+    stack: ["Platform evaluation", "Workflow design", "AI automation"],
+    status: "Proposal",
   },
   {
     id: "provider-pipeline",
-    title: "National Provider Classification Pipeline",
-    badge: "AI PIPELINE",
+    title: "Checking the decisions behind a national directory",
+    badge: "AI evaluation",
     badgeColor: COLORS.blue,
-    oneLiner: "A system I built that pulls the national provider registry, reads each practice's website, and uses AI to find the real fertility specialists, narrowing 65,000+ providers to 6,000+ and running across parallel cloud servers to finish in about a week instead of a projected 13.",
-    note: "Client identity withheld under NDA; described by scope. All technology, methods, and outcomes are my own work.",
-    problem: "A pre-launch health platform needed a national directory of fertility-capable providers. The public registry lists 65,000+ OB/GYN and specialist records with no way to tell fertility practices from generalists. Reviewing them by hand was impossible, and wrong answers in a health product destroy trust.",
-    design: "The company needed a national directory of fertility providers, and no clean list exists. The original plan budgeted about 13 weeks: pull the provider list, then have a person review practices one by one to find the ones that actually offer fertility care. I built a system that did the whole thing automatically. It pulls the full national provider registry, visits each practice's website, and uses AI to read the site and judge whether the practice genuinely offers fertility care, rather than just matching keywords. I proved it on a single state first, where it qualified true specialists at about 4.5 times the rate of general OB/GYNs, before running the whole country. The slow part was visiting tens of thousands of websites, many sitting behind bot-blockers, so I ran the job across three identical cloud servers in parallel and finished in about a week instead of the projected 13. The recurring version runs on its own: the nightly registry refresh runs unattended under Hermes, my self-hosted agent runner, installed as a background service that survives logouts and reboots and reports each run back to the team's workspace. Two things made it trustworthy: when the system wasn't confident, it held the record for a human to review instead of guessing, because a wrong answer in a health product breaks trust; and I built in safeguards for the tricky cases, like online stores whose marketing copy can fool a keyword search and large hospital sites that bury their fertility page. The national run sorted 65,000+ providers into 6,000+ qualified specialists.",
-    stack: ["Python", "PostgreSQL", "Supabase", "AWS EC2", "Hermes", "systemd", "tmux", "cron", "Scrapling", "Playwright", "Camoufox", "OpenAI Embeddings", "OpenAI Batch API", "OpenRouter", "Google Places API", "Outscraper", "psycopg2", "Notion MCP", "NPPES Data", "Claude Code"],
-    status: "Live",
+    oneLiner: "I led a national provider search and tested how changing the classification rules affected which providers we found and which we missed.",
+    problem: "A practice could mention a service on its website without offering it. A system could also overlook a good match when a practice described its work differently.",
+    design: "With AI coding support, I compared classification rules against a labeled sample. I flagged a bias in that sample before we applied the findings more broadly. A technical advisor and I agreed on how to handle uncertain matches. I also checked saved database records against expected output and recovered failed processing runs.",
+    stack: ["Python", "PostgreSQL", "AWS EC2", "Classification"],
+    status: "Completed",
   },
   {
     id: "linktree",
@@ -142,9 +185,9 @@ const OPS = [
 
 const SYSTEMS = [
   {
-    title: "Personal Knowledge Architecture",
-    description: "105+ file Zettelkasten vault with YAML frontmatter, wikilinks, and cross-referenced project/entity/decision notes. Local AI integration via Ollama for batch queries, Claude for complex reasoning. Hybrid routing architecture designed for cost-efficient token usage.",
-    stack: ["Obsidian", "Ollama", "Gemma 4", "Claude API", "Zettelkasten", "iCloud Sync"],
+    title: "DeeBrain · Shared project memory",
+    description: "I keep project decisions, sources and open questions in a searchable Markdown vault. A change tracker tells me which notes need refreshing. Linked handoffs let me carry verified context between assistants while I work on live access.",
+    stack: ["Obsidian", "Markdown", "Python"],
   },
   {
     title: "Weekly Event Aggregation Report",
@@ -171,7 +214,7 @@ const SERVICES = [
       },
     ],
     timeline: "2 to 3 weeks",
-    proof: "I run this system live for a pre-launch consumer health startup: a 200+ task workspace across 9 pillars with 5 companion databases, coordinating a developer, designer, junior contributors, and medical and legal advisors against weekly milestones.",
+    proof: "I built a shared workspace for a consumer health team. It tied assignments to decisions and deadlines across engineering, design, medical and legal work.",
   },
   {
     name: "The Outreach Engine",
@@ -198,7 +241,7 @@ const SERVICES = [
       },
     ],
     timeline: "core list in 2 to 3 weeks depending on volume; extended scope quoted at discovery",
-    proof: "For a pre-launch health platform, this pipeline narrowed 65,000+ national provider records to 6,000+ qualified specialists in about one week, replacing a review workstream the project plan had scoped at roughly 13 weeks. The recurring refresh still runs nightly, unattended. I also built the full sending infrastructure behind it, including a 706-practice segmented pilot list.",
+    proof: "I led a national directory project that used AI to identify matches. I checked the classification rules against a labeled sample and reserved uncertain records for human review.",
   },
   {
     name: "The Monday Report",
@@ -259,7 +302,7 @@ const SERVICES = [
       },
     ],
     timeline: "typically 4 to 6 weeks from discovery to handoff, scoped per engagement",
-    proof: "This is the same architecture I run my own operation on, and the same discipline behind the production systems above: 8+ automation systems shipped for a 500+ event, multi-venue operation, and delivery infrastructure for a pre-launch health platform, including an unattended pipeline that runs nightly under my self-hosted agent runner.",
+    proof: "I introduced eight automation systems for a team running more than 500 events a year. I documented the work and taught staff to run the systems independently.",
   },
 ];
 
@@ -270,7 +313,7 @@ const ALL_TECH = [
   "Google Apps Script", "Google Sheets API", "Gmail API", "Drive Activity API",
   "Eventbrite API", "Replicate API", "Notion API", "Stripe API", "Google Places API",
   "Playwright", "FLUX LoRA", "InsightFace", "OpenAI Moderation API",
-  "Claude (LLM Orchestration)", "Claude Code", "Ollama", "Gemma 4", "RAG Patterns",
+  "Claude (LLM Orchestration)", "Claude Code", "Codex", "NumPy", "pandas", "SciPy", "Ollama", "Gemma 4", "RAG Patterns",
   "Cloudflare", "Sucuri", "WordPress", "Webflow",
   "Canvas API", "Sharp", "Gunicorn", "Flask Blueprints",
   "EAS", "TestFlight", "Crawl4AI", "ScrapeGraphAI",
@@ -285,7 +328,7 @@ const COMPETENCIES = [
     bullets: [
       "Multi-venue operations across 500+ events per year",
       "P&L ownership and vendor management",
-      "Hiring, staffing, and team enablement",
+      "Hiring, mentoring and hands-on staff training",
       "Process design and workflow mapping",
       "Operational analytics and reporting",
       "Cross-functional stakeholder communication",
@@ -298,8 +341,8 @@ const COMPETENCIES = [
       "Human-in-the-loop system design",
       "Embeddings and semantic classification",
       "Agentic workflows over MCP integrations",
-      "AI-assisted build execution with Claude Code",
-      "Model routing across cloud and local inference",
+      "Building with Claude Code and Codex",
+      "AI evaluation and scenario testing",
     ],
   },
   {
@@ -328,7 +371,7 @@ const COMPETENCIES = [
 
 // ── Components ──
 
-function Badge({ text, color }) {
+function Badge({ text, color }: { text: string; color: string }) {
   return (
     <span style={{
       display: "inline-block",
@@ -345,7 +388,7 @@ function Badge({ text, color }) {
   );
 }
 
-function StatusDot({ status }) {
+function StatusDot({ status }: { status: string }) {
   const color = status === "Live" ? COLORS.green
     : status === "Prototype" || status === "MVP Complete" ? COLORS.accent
     : status.includes("In") ? COLORS.blue
@@ -361,7 +404,7 @@ function StatusDot({ status }) {
   );
 }
 
-function TechTag({ label }) {
+function TechTag({ label }: { label: string }) {
   return (
     <span style={{
       display: "inline-block",
@@ -377,7 +420,7 @@ function TechTag({ label }) {
   );
 }
 
-function SectionLabel({ children }) {
+function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
     <div style={{
       display: "flex", alignItems: "center", gap: "16px", marginBottom: "48px",
@@ -385,14 +428,14 @@ function SectionLabel({ children }) {
       <span style={{
         fontSize: "11px", fontWeight: 700, letterSpacing: "3px", textTransform: "uppercase",
         color: COLORS.accent, fontFamily: "'JetBrains Mono', monospace",
-        whiteSpace: "nowrap",
+        lineHeight: 1.6,
       }}>{children}</span>
       <div style={{ flex: 1, height: "1px", backgroundColor: COLORS.border }} />
     </div>
   );
 }
 
-function CompetencyCard({ competency }) {
+function CompetencyCard({ competency }: { competency: (typeof COMPETENCIES)[number] }) {
   return (
     <article className="competency-card" style={{
       backgroundColor: COLORS.card,
@@ -417,14 +460,16 @@ function CompetencyCard({ competency }) {
   );
 }
 
-function ProjectCard({ project, index }) {
+function ProjectCard({ project, index }: { project: (typeof PROJECTS)[number] & { note?: string }; index: number }) {
   const [expanded, setExpanded] = useState(false);
 
   return (
     <div
       className="project-card"
       data-expanded={expanded}
-      onClick={() => setExpanded(!expanded)}
+      onClick={(event) => {
+        if (event.target instanceof Element && !event.target.closest("button") && !window.getSelection()?.toString()) setExpanded(!expanded);
+      }}
       style={{
         backgroundColor: COLORS.card,
         border: `1px solid ${expanded ? COLORS.accentDim : COLORS.border}`,
@@ -467,11 +512,11 @@ function ProjectCard({ project, index }) {
       </div>
 
       {expanded && (
-        <div style={{ animation: "fadeIn 0.3s ease" }}>
+        <div id={project.id + "-details"} style={{ animation: "fadeIn 0.3s ease" }}>
           <div style={{ borderTop: `1px solid ${COLORS.border}`, paddingTop: "24px" }}>
             {[
               { label: "Problem", text: project.problem },
-              { label: "Architecture", text: project.design },
+              { label: project.status === "Proposal" ? "Our proposal" : "Approach", text: project.design },
             ].map((section, i) => (
               <div key={i} style={{ marginBottom: i < 1 ? "20px" : "0" }}>
                 <div style={{
@@ -486,23 +531,21 @@ function ProjectCard({ project, index }) {
               </div>
             ))}
           </div>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "4px", marginTop: "20px" }}>
-            {project.stack.map((t, i) => <TechTag key={i} label={t} />)}
-          </div>
+
         </div>
       )}
 
-      <div style={{
-        textAlign: "center", marginTop: "16px", fontSize: "11px", color: COLORS.textDim,
-        fontFamily: "'JetBrains Mono', monospace",
-      }}>
-        {expanded ? "▲ collapse" : "▼ expand case study"}
-      </div>
+      <button type="button" className="disclosure" aria-expanded={expanded}
+        aria-label={(expanded ? "Collapse " : "Expand ") + project.title}
+        aria-controls={expanded ? project.id + "-details" : undefined}
+        onClick={() => setExpanded(!expanded)}>
+        {expanded ? "–  Close case study" : "+  Read case study"}
+      </button>
     </div>
   );
 }
 
-function AppCard({ app, index }) {
+function AppCard({ app, index }: { app: (typeof APPS)[number]; index: number }) {
   return (
     <div style={{
       backgroundColor: COLORS.card,
@@ -537,7 +580,7 @@ function AppCard({ app, index }) {
   );
 }
 
-function OpsCard({ item, index }) {
+function OpsCard({ item, index }: { item: (typeof OPS)[number]; index: number }) {
   return (
     <div style={{
       backgroundColor: COLORS.card,
@@ -560,8 +603,8 @@ function OpsCard({ item, index }) {
   );
 }
 
-function ServiceCard({ service, index }) {
-  const labelStyle = {
+function ServiceCard({ service, index }: { service: (typeof SERVICES)[number]; index: number }) {
+  const labelStyle: React.CSSProperties = {
     fontSize: "10px", fontWeight: 700, letterSpacing: "2px", textTransform: "uppercase",
     color: COLORS.accent, marginBottom: "10px", fontFamily: "'JetBrains Mono', monospace",
   };
@@ -596,7 +639,7 @@ function ServiceCard({ service, index }) {
       {service.lists.map((list, li) => (
         <div key={li} style={{ marginBottom: "24px" }}>
           <div style={labelStyle}>{list.label}</div>
-          {list.ordered ? (
+          {("ordered" in list) ? (
             <ol style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "10px", margin: 0, padding: 0 }}>
               {list.items.map((item, ii) => (
                 <li key={ii} style={{
@@ -696,6 +739,31 @@ export default function Portfolio() {
         .hero { min-height: 100vh; min-height: 100svh; }
         .responsive-grid { grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); }
         .mobile-nav-items { display: none; }
+        section[id] { scroll-margin-top: 60px; }
+        .hero-links, .profile-links, .profile-buttons { display: flex; align-items: center; flex-wrap: wrap; }
+        .hero-links { margin-top: 34px; gap: 24px 32px; animation: fadeSlideIn .6s ease .7s both; }
+        .profile-links { gap: 10px 24px; }
+        .profile-buttons { gap: 12px; }
+        .profile-links a { border-bottom: 1px solid ${COLORS.accentDim}; padding: 8px 0; font: 12px 'JetBrains Mono', monospace; }
+        .profile-buttons a { font: 600 12px 'JetBrains Mono', monospace; padding: 14px 20px; text-transform: uppercase; letter-spacing: 1.5px; border: 1px solid ${COLORS.accentDim}; border-radius: 2px; }
+        .profile-buttons a:first-child { background: ${COLORS.accent}; color: ${COLORS.bg}; border-color: ${COLORS.accent}; }
+        .disclosure { display: block; width: 100%; background: none; border: 0; padding: 12px 0; margin: 12px 0 -12px; cursor: pointer; color: ${COLORS.accent}; text-align: left; font: 12px 'JetBrains Mono', monospace; }
+        .research-row { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px; padding: 30px 0; border-top: 1px solid ${COLORS.borderLight}; }
+        .research-row h3, .research-intro { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; line-height: 1.18; }
+        .research-row h3 { font-size: clamp(24px, 3vw, 30px); }
+        .research-intro { font-size: clamp(30px, 4vw, 42px); max-width: 760px; margin-bottom: 32px; }
+        .research-row span { font: 11px/1.6 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 1px; color: ${COLORS.accent}; padding-top: 6px; }
+        .research-row p, .training { font-size: 15px; line-height: 1.7; color: ${COLORS.textMuted}; margin-top: 12px; }
+        .training { border-top: 1px solid ${COLORS.borderLight}; margin-top: 0; padding-top: 28px; }
+        .training strong { color: ${COLORS.text}; font-weight: 500; }
+        @media (max-width: 1100px) {
+          .site-nav { padding: 14px 16px 10px !important; align-items: stretch !important; gap: 2px !important; }
+          .nav-items { display: none !important; }
+          .mobile-nav-items { display: flex; flex-direction: column; align-items: center; margin: auto; padding-right: 18px; }
+          .mobile-nav-row { display: flex; justify-content: center; align-items: center; gap: clamp(10px, 2.5vw, 24px); width: 100%; }
+          .mobile-nav-row .nav-link { display: inline-flex; align-items: center; min-height: 34px; font-size: clamp(9px, 1.5vw, 11px); letter-spacing: 1px; }
+          section[id] { scroll-margin-top: 100px; }
+        }
 
         @media (hover: hover) and (pointer: fine) {
           a:hover { opacity: 0.8; }
@@ -706,11 +774,21 @@ export default function Portfolio() {
         }
 
         @media (max-width: 640px) {
-          .site-nav { padding: 14px 16px 10px !important; align-items: stretch !important; gap: 2px !important; }
-          .nav-items { display: none !important; }
-          .mobile-nav-items { display: flex; flex-direction: column; align-items: center; }
-          .mobile-nav-row { display: flex; justify-content: center; align-items: center; gap: 16px; width: 100%; }
-          .mobile-nav-row .nav-link { display: inline-flex; align-items: center; min-height: 32px; font-size: 9px; letter-spacing: 1px; }
+          .site-nav > span { display: none; }
+          .mobile-nav-items { width: 100%; padding-right: 0; }
+          .mobile-nav-row { gap: clamp(10px, 3.4vw, 18px); }
+          section[id] { padding: 44px 22px !important; }
+          .research-row { grid-template-columns: 1fr; gap: 8px; padding: 24px 0; }
+          .hero { min-height: auto; padding: 136px 22px 42px !important; }
+          .project-card, .competency-card { padding: 24px !important; }
+          .profile-links { gap: 8px 16px; }
+          .profile-links a { font-size: 11px; }
+          .profile-buttons a { padding: 13px 16px; font-size: 11px; }
+          .hero-links { gap: 12px; }
+        }
+        @media (max-width: 370px) {
+          .mobile-nav-row { gap: 8px; }
+          .mobile-nav-row .nav-link { letter-spacing: .4px; }
         }
 
         @media (min-width: 641px) {
@@ -739,26 +817,20 @@ export default function Portfolio() {
           color: COLORS.accent, fontFamily: "'JetBrains Mono', monospace",
         }}>DT</span>
         <div className="nav-items" style={{ display: "flex", gap: "24px", flexWrap: "wrap" }}>
-          {["Competencies", "Projects", "Services", "Apps", "Infrastructure", "Stack", "Contact"].map(s => (
-            <button key={s} className="nav-link" onClick={() => {
-              document.getElementById(s.toLowerCase())?.scrollIntoView({ behavior: "smooth" });
-            }}>{s}</button>
+          {["Competencies", "Research", "Projects", "Services", "Apps", "Infrastructure", "Stack", "Contact"].map(s => (
+            <a key={s} className="nav-link" href={"#" + s.toLowerCase()}>{s}</a>
           ))}
           <a className="nav-link" href="/Denise-Torres-Resume-2026.pdf" download>Resume</a>
         </div>
         <div className="mobile-nav-items" aria-label="Mobile navigation">
           <div className="mobile-nav-row">
-            {["Competencies", "Projects", "Services", "Apps"].map(s => (
-              <button key={s} className="nav-link" onClick={() => {
-                document.getElementById(s.toLowerCase())?.scrollIntoView({ behavior: "smooth" });
-              }}>{s}</button>
+            {["Competencies", "Research", "Projects", "Services"].map(s => (
+              <a key={s} className="nav-link" href={"#" + s.toLowerCase()}>{s}</a>
             ))}
           </div>
           <div className="mobile-nav-row">
-            {["Infrastructure", "Stack", "Contact"].map(s => (
-              <button key={s} className="nav-link" onClick={() => {
-                document.getElementById(s.toLowerCase())?.scrollIntoView({ behavior: "smooth" });
-              }}>{s}</button>
+            {["Apps", "Infrastructure", "Stack", "Contact"].map(s => (
+              <a key={s} className="nav-link" href={"#" + s.toLowerCase()}>{s}</a>
             ))}
             <a className="nav-link" href="/Denise-Torres-Resume-2026.pdf" download>Resume</a>
           </div>
@@ -801,31 +873,26 @@ export default function Portfolio() {
           fontSize: "18px", lineHeight: 1.8, color: COLORS.textMuted, maxWidth: "640px",
           animation: "fadeSlideIn 0.6s ease 0.5s both",
         }}>
-          I'm an operator who builds with AI. I take the workflows that drain
-          teams (manual data entry, reporting, intake, bulk updates) and replace
-          them with systems that run themselves: AI agents with human-in-the-loop
-          guardrails, automations built on the tools a business already uses, and
-          reporting that lands on schedule without anyone chasing it. If it's
-          repetitive, high-volume, and eating someone's time, I build the system
-          that eliminates it.
+          I&apos;m an operator who builds with AI. I co-founded E9 Ventures, where I
+          build assistants that help people run their businesses. I also teach
+          teams how to use them, check their work and know when to step in.
+        </p>
+        <p style={{ fontSize: "17px", lineHeight: 1.7, color: COLORS.textMuted, maxWidth: "660px", marginTop: "16px" }}>
+          My background in psychology keeps bringing me back to one question.
+          <a href="#research">What can a person and an AI do together that neither could do alone?</a>
         </p>
 
-        <div style={{
-          display: "flex", gap: "24px", marginTop: "40px", flexWrap: "wrap",
-          animation: "fadeSlideIn 0.6s ease 0.7s both",
-        }}>
-          <a href="#contact" style={{
-            padding: "12px 28px", fontSize: "12px", letterSpacing: "2px", textTransform: "uppercase",
-            fontFamily: "'JetBrains Mono', monospace", color: COLORS.bg,
-            backgroundColor: COLORS.accent, borderRadius: "2px", fontWeight: 600,
-            transition: "all 0.2s", display: "inline-block",
-          }}>Book a Call.</a>
-          <a href="https://www.linkedin.com/in/torres-solutions" target="_blank" rel="noopener noreferrer" style={{
-            padding: "12px 28px", fontSize: "12px", letterSpacing: "2px", textTransform: "uppercase",
-            fontFamily: "'JetBrains Mono', monospace", color: COLORS.accent,
-            border: `1px solid ${COLORS.accentDim}`, borderRadius: "2px",
-            transition: "all 0.2s", display: "inline-block",
-          }}>LinkedIn</a>
+        <div className="hero-links">
+          <div className="profile-buttons">
+            <a href="#projects">Case studies</a>
+            <a href="#contact">Book a Call</a>
+          </div>
+          <div className="profile-links">
+            <a href="https://www.linkedin.com/in/torres-solutions" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            {PROFILES.map(profile => (
+              <a key={profile.url} href={profile.url} target="_blank" rel="noopener noreferrer">{profile.name}</a>
+            ))}
+          </div>
         </div>
 
         <div style={{
@@ -834,8 +901,8 @@ export default function Portfolio() {
         }}>
           {[
             { num: "15+", label: "Systems Shipped" },
-            { num: "65K+", label: "Providers Scraped & Classified" },
-            { num: "10+", label: "App Releases Shipped" },
+            { num: "500+", label: "Events managed per year" },
+            { num: "11+", label: "Venues coordinated" },
           ].map((stat, i) => (
             <div key={i}>
               <div style={{ fontSize: "28px", fontWeight: 300, color: COLORS.accent, fontFamily: "'Cormorant Garamond', serif" }}>
@@ -857,6 +924,21 @@ export default function Portfolio() {
         </div>
       </section>
 
+      <section id="research" aria-label="Research and evaluation" style={{ padding: "64px 32px", maxWidth: "900px", margin: "0 auto" }}>
+        <SectionLabel>Research &amp; evaluation</SectionLabel>
+        <h2 className="research-intro">How do we know when AI actually helps?</h2>
+        {RESEARCH.map(item => (
+          <article className="research-row" key={item.title}>
+            <span>{item.stage}</span>
+            <div><h3>{item.title}</h3><p>{item.text}</p></div>
+          </article>
+        ))}
+        <p className="training">
+          <strong>Background</strong> · BA in Psychology, Florida International University.<br />
+          <strong>Claude Academy</strong> · Building with the Claude API, AI Fluency and Claude 101.
+        </p>
+      </section>
+
       {/* ── Case Studies ── */}
       <section id="projects" style={{ padding: "80px 32px", maxWidth: "900px", margin: "0 auto" }}>
         <SectionLabel>Case Studies</SectionLabel>
@@ -869,7 +951,7 @@ export default function Portfolio() {
       <section id="services" style={{ padding: "80px 32px", maxWidth: "900px", margin: "0 auto" }}>
         <SectionLabel>Services</SectionLabel>
         <p style={{ fontSize: "14px", lineHeight: 1.8, color: COLORS.textMuted, margin: "0 0 40px", maxWidth: "720px" }}>
-          I package the systems I've already built and run in production into fixed-scope engagements. Every offer below follows the same rules I build by: human-in-the-loop where mistakes are expensive, proven on a small slice before it scales, and documented so your team runs it without me. Scope and pricing depend on your operation; every engagement starts with a discovery call.
+          I start with one part of your workflow, test it with the people who use it and agree on which decisions need their approval. Each engagement includes documentation and a walkthrough so your team can run the system independently.
         </p>
         <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
           {SERVICES.map((s, i) => <ServiceCard key={s.name} service={s} index={i} />)}
@@ -928,9 +1010,9 @@ export default function Portfolio() {
         <h2 style={{
           fontSize: "36px", fontWeight: 400, fontFamily: "'Cormorant Garamond', serif",
           color: COLORS.text, marginBottom: "16px",
-        }}>Let's build something.</h2>
+        }}>Let&apos;s build something.</h2>
         <p style={{ fontSize: "14px", lineHeight: 1.7, color: COLORS.textMuted, margin: "0 auto 40px", maxWidth: "640px" }}>
-          Whether you're scoping one of the services above, a contract build, or an operations role, the conversation starts with a 30-minute call. If it's a fit, we'll know quickly.
+          I’m open to operations roles, research collaborations and client projects. Let’s start with a 30-minute call.
         </p>
         <a href="https://calendar.app.google/JE6vugTzXoDWv8cx9" target="_blank" rel="noopener noreferrer" style={{
           padding: "12px 28px", fontSize: "12px", letterSpacing: "2px", textTransform: "uppercase",
@@ -940,6 +1022,10 @@ export default function Portfolio() {
         <div style={{ display: "flex", justifyContent: "center", gap: "32px", flexWrap: "wrap", marginTop: "32px" }}>
           <a href="mailto:deetorres.tech@gmail.com" style={{ fontSize: "13px", fontFamily: "'JetBrains Mono', monospace", color: COLORS.accent }}>deetorres.tech@gmail.com</a>
           <a href="https://www.linkedin.com/in/torres-solutions" target="_blank" rel="noopener noreferrer" style={{ fontSize: "13px", fontFamily: "'JetBrains Mono', monospace", color: COLORS.accent }}>LinkedIn</a>
+          {PROFILES.map(profile => (
+            <a key={profile.url} href={profile.url} target="_blank" rel="noopener noreferrer"
+              style={{ fontSize: "13px", fontFamily: "'JetBrains Mono', monospace" }}>{profile.name}</a>
+          ))}
         </div>
       </section>
 
@@ -949,7 +1035,7 @@ export default function Portfolio() {
         textAlign: "center", fontSize: "11px", color: COLORS.textDim,
         fontFamily: "'JetBrains Mono', monospace", letterSpacing: "1px",
       }}>
-        © 2026 Denise Torres · Built with intent, not templates.
+        © 2026 Denise Torres · Miami, FL
       </footer>
     </div>
   );
