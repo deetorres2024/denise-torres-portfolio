@@ -59,14 +59,20 @@ const PROJECTS = [
   },
   {
     id: "femtech",
-    title: "From a working prototype to a tested mobile app",
+    title: "Building a 270+ screen FemTech app",
     badge: "Product delivery",
     badgeColor: COLORS.coral,
-    oneLiner: "Technical project management, operations and hands-on software delivery for a FemTech platform preparing to launch.",
-    problem: "As the founder revised the product, older specifications still circulated. An AI review could flag a missing feature even when a later decision had removed it. The team needed a reliable way to decide what to build and what to leave alone.",
-    design: "I checked the findings against the founder’s decisions and the working app. I used a central Claude conversation to coordinate research, development and independent review, then tested changes on a phone. I made release decisions and handed off the tested codebase with documentation the next team could use.",
-    stack: ["React Native", "TestFlight", "Notion", "Claude Code", "Codex"],
-    status: "Handed off",
+    oneLiner: "I took over development of a React Native app and deployed 29 TestFlight builds. To reconcile specifications and founder decisions across 200+ source files, I designed an AI orchestration system in Claude with one orchestrator and 33 child chats across 11 work areas.",
+    problem: "The specifications changed while I was building. A newer decision could override an entire workflow. An AI review might flag a missing feature that already existed, or call for something the founder had decided to remove.",
+    design: "I used the orchestrator chat to track dependencies, decide what came next and route work to the child chats. Each handoff included the relevant sources, dated decisions, open questions and acceptance criteria. I kept implementation, visual review and functional testing separate and made the release decisions myself.",
+    details: [
+      { label: "Requirements and product decisions", text: "I reviewed 881 entries in the requirements log and corrected 15 inaccurate AI findings. When I mapped the experience of someone already midway through care, I found a gap in the proposed intake. The founder revised the design." },
+      { label: "Delivery and training", text: "I built a Notion workspace with 200+ tasks across nine workstreams and five supporting databases. I coordinated engineering, design, medical and legal reviews, created role-specific training and wrote walkthroughs so reviewers could test the app themselves." },
+      { label: "Testing and release", text: "I integrated five tools into the app and directed a review of 143 screen routes in one beta. We confirmed that each had a way out in the state tested. I reproduced issues on my iPhone, checked fixes and handed off the tested codebase with release documentation." },
+      { label: "Content and strategy", text: "I migrated a 92-video education library with a Python script that could safely resume after an interruption. I also prepared a market expansion analysis and compared pricing across four telehealth competitors." },
+    ],
+    stack: ["React Native", "TestFlight", "Claude Code", "Codex", "TypeScript", "Expo", "EAS", "Notion", "Python", "PostgreSQL", "Supabase", "Bunny Stream"],
+    status: "Delivered",
   },
   {
     id: "patient-data",
@@ -81,13 +87,17 @@ const PROJECTS = [
   },
   {
     id: "provider-pipeline",
-    title: "Checking the decisions behind a national directory",
+    title: "Building a national provider directory",
     badge: "AI evaluation",
     badgeColor: COLORS.blue,
-    oneLiner: "I led a national provider search and tested how changing the classification rules affected which providers we found and which we missed.",
-    problem: "A practice could mention a service on its website without offering it. A system could also overlook a good match when a practice described its work differently.",
-    design: "With AI coding support, I compared classification rules against a labeled sample. I flagged a bias in that sample before we applied the findings more broadly. A technical advisor and I agreed on how to handle uncertain matches. I also checked saved database records against expected output and recovered failed processing runs.",
-    stack: ["Python", "PostgreSQL", "AWS EC2", "Classification"],
+    oneLiner: "I built a Python pipeline with AI coding support and ran it across three AWS EC2 servers. In six days, the national run screened 67,361 provider records and identified 6,363 that met the criteria.",
+    problem: "A practice might mention a service without offering it. Another might offer it under a different name. I needed to measure which matches we were missing and how often the system was wrong.",
+    design: "I started with a pilot covering 400 physicians in 10 states. I compared classification thresholds on a labeled sample and raised recall from 39% to 77% without reducing precision on that sample. I flagged selection bias and worked with a technical advisor to decide which uncertain matches needed human review.",
+    details: [
+      { label: "Data quality", text: "I checked what actually reached the database, found records that had failed to save and recovered the affected runs. I also audited 6,137 unresolved domains to distinguish missing evidence from retrieval problems." },
+      { label: "Outreach", text: "I prepared a 706-practice pilot list, separated sourced email addresses from inferred ones and kept phone-only contacts in their own group. I set up a dedicated sending domain and three mailboxes and designed two outreach workflows with human approval." },
+    ],
+    stack: ["Python", "PostgreSQL", "AWS EC2", "Classification", "Playwright", "Supabase", "Claude Code", "Smartlead"],
     status: "Completed",
   },
   {
@@ -215,7 +225,7 @@ const SERVICES = [
       },
     ],
     timeline: "2 to 3 weeks",
-    proof: "I built a shared workspace for a consumer health team. It tied assignments to decisions and deadlines across engineering, design, medical and legal work.",
+    proof: "For a FemTech team, I built a Notion workspace with 200+ tasks across nine workstreams and five supporting databases. Each team could see its priorities, dependencies and the decisions behind them.",
   },
   {
     name: "The Outreach Engine",
@@ -242,7 +252,7 @@ const SERVICES = [
       },
     ],
     timeline: "core list in 2 to 3 weeks depending on volume; extended scope quoted at discovery",
-    proof: "I led a national directory project that used AI to identify matches. I checked the classification rules against a labeled sample and reserved uncertain records for human review.",
+    proof: "My national provider pipeline screened 67,361 records and identified 6,363 matches. I also built the outreach infrastructure for a 706-practice pilot, including an authenticated domain and three mailboxes.",
   },
   {
     name: "The Monday Report",
@@ -303,7 +313,7 @@ const SERVICES = [
       },
     ],
     timeline: "typically 4 to 6 weeks from discovery to handoff, scoped per engagement",
-    proof: "I introduced eight automation systems for a team running more than 500 events a year. I documented the work and taught staff to run the systems independently.",
+    proof: "I introduced eight automation systems for a team running more than 500 events a year. For a FemTech build, I designed an AI orchestration system with one orchestrator and 33 child chats, with separate roles for building, reviewing and testing changes.",
   },
 ];
 
@@ -518,8 +528,9 @@ function ProjectCard({ project, index }: { project: (typeof PROJECTS)[number] & 
             {[
               { label: "Problem", text: project.problem },
               { label: project.status === "Proposal" ? "Our proposal" : "Approach", text: project.design },
+              ...(project.details ?? []),
             ].map((section, i) => (
-              <div key={i} style={{ marginBottom: i < 1 ? "20px" : "0" }}>
+              <div key={i} style={{ marginBottom: i < 1 + (project.details?.length ?? 0) ? "20px" : "0" }}>
                 <div style={{
                   fontSize: "10px", fontWeight: 700, letterSpacing: "2px", textTransform: "uppercase",
                   color: COLORS.accent, marginBottom: "8px", fontFamily: "'JetBrains Mono', monospace",
@@ -740,6 +751,10 @@ export default function Portfolio() {
         .hero { min-height: 100vh; min-height: 100svh; }
         .responsive-grid { grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); }
         .mobile-nav-items { display: none; }
+        .career-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 16px; }
+        @media (max-width: 640px) {
+          .career-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
         section[id] { scroll-margin-top: 60px; }
         .hero-links, .profile-links, .profile-buttons { display: flex; align-items: center; flex-wrap: wrap; }
         .hero-links { margin-top: 34px; gap: 24px 32px; animation: fadeSlideIn .6s ease .7s both; }
@@ -900,11 +915,14 @@ export default function Portfolio() {
           </div>
         </div>
 
-        <div style={{
-          marginTop: "48px", display: "flex", gap: "32px", flexWrap: "wrap",
+        <div className="career-stats" style={{
+          marginTop: "48px",
           animation: "fadeSlideIn 0.6s ease 0.9s both",
         }}>
           {[
+            { num: "270+", label: "App screens" },
+            { num: "29", label: "TestFlight builds" },
+            { num: "67,361", label: "Provider records screened" },
             { num: "15+", label: "Systems Shipped" },
             { num: "500+", label: "Events managed per year" },
             { num: "11+", label: "Venues coordinated" },

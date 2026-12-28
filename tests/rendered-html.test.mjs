@@ -61,7 +61,14 @@ test("portfolio links and public project claims stay in sync", async () => {
   assert.match(html, /View preregistration on OSF/);
   assert.match(html, /For a peptide company/);
   assert.match(html, /shortlisted eight/);
-  assert.doesNotMatch(html, /agent-security|65,000\+|65K\+|706-practice|App Releases Shipped/);
+  assert.doesNotMatch(html, /agent-security|App Releases Shipped/);
+  for (const metric of [
+    "270+ screen", "29 TestFlight builds", "200+ source files",
+    "one orchestrator and 33 child chats", "11 work areas",
+    "200+ tasks", "67,361 provider records", "6,363", "706-practice pilot",
+  ]) {
+    assert.ok(html.includes(metric), metric);
+  }
   for (const [, anchor] of html.matchAll(/href="#([^"]+)"/g)) {
     assert.ok(html.includes('id="' + anchor + '"'), anchor);
   }
