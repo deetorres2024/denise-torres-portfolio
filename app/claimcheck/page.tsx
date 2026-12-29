@@ -26,7 +26,7 @@ export default function ClaimCheck() {
         <div className={styles.lede}>
           <div className={styles.label}>Research operations <span>/</span> Editorial review</div>
           <h1>ClaimCheck</h1>
-          <p>I built a tool with AI to check whether the math in a research report supports what the prose says.</p>
+          <p>I built a tool with AI to check a research summary against its source table, build a reference sheet and find the same claim elsewhere in a report.</p>
           <div className={styles.actions}>
             <a className={styles.primary} href="/claimcheck-tool.html#check">Try ClaimCheck</a>
             <a className={styles.secondary} href="/ClaimCheck.pdf">One-page review <span>PDF</span></a>
@@ -65,7 +65,7 @@ export default function ClaimCheck() {
             <div className={styles.label}>03 <span>/</span> The workflow</div>
             <h2 id="review">One comparison, three places to check.</h2>
             <p>When the same claim travels from a results section to a summary and a public website, an edit in one place can leave two more unresolved.</p>
-            <p>ClaimCheck groups repeated comparisons and links back to each source. I can change the wording, run the check again and see which passages still need attention.</p>
+            <p>I searched all 246 pages of the Opus 4.8 system card for variations of “fivefold.” Three passages surfaced. One was about cost. Adding “Mythos Preview” as a nearby phrase narrowed the results to pages 85 and 125.</p>
           </div>
           <div className={styles.tally}>
             <h3>Seven selected passages</h3>
@@ -74,21 +74,22 @@ export default function ClaimCheck() {
               <div><dt>3</dt><dd>comparisons matched the reported figures</dd></div>
               <div><dt>1</dt><dd>announcement left the baseline unclear</dd></div>
             </dl>
-            <a className={styles.under} href="/claimcheck-tool.html">Inspect all seven passages</a>
+            <a className={styles.under} href="/claimcheck-examples.html">Inspect all seven passages</a>
           </div>
         </section>
         <section className={styles.method} aria-labelledby="method">
           <h2 id="method">How to use it</h2>
-          <p>Choose a metric or enter your own rates. Paste a comparison using the exact labels. The checker reads the amount, direction and units, then recalculates the claim. Try changing “percentage points” to “percent” and watch what happens.</p>
+          <p>Start with the example or import a table and its summary. Confirm the labels and rates, then check the wording. Save each calculation to a searchable reference sheet as you read.</p>
+          <p>If a comparison needs attention, search the full PDF for related wording. Mark passages for follow-up and export the calculations, notes and page references to Excel.</p>
           <div className={styles.actions}>
-            <a className={styles.primary} href="/claimcheck-tool.html#check">Check a claim</a>
+            <a className={styles.primary} href="/claimcheck-tool.html#check">Review a table</a>
             <a className={styles.under} href={source}>View code and tests on GitHub</a>
           </div>
           <details><summary>Scope, limitations and AI use</summary>
             <p>This independent prototype covers percentage rates, percentage-point differences, relative changes and ratios. I chose seven examples to test the workflow. The sample is too small to estimate how often it would catch errors in other reports.</p>
             <p>I used AI to help review the evidence, implement the checker and run tests. The browser does the arithmetic locally. The command-line version also checks the calculation in Python. Both use the same interpretation of the sentence, so a reviewer still needs to verify the labels, metric and context.</p>
             <p>The chart shows point estimates from a specific evaluation. The original includes confidence intervals. These rates describe summaries of supplied transcripts. They cannot establish how often a model would miss a problem in a live project.</p>
-            <p>The source extraction scripts are specific to the selected documents. The interactive checker accepts one claim per line and may misinterpret unfamiliar phrasing.</p>
+            <p>The browser reads files locally and stores saved reviews on this device. Check extracted rates and labels, especially in complex charts. Search covers text on PDF pages and can miss images and unusual wording. The checker supports one percentage metric per table and one comparison per sentence. The separate command-line extraction scripts target the selected documents.</p>
           </details>
         </section>
       </main>

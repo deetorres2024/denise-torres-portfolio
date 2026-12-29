@@ -10,17 +10,21 @@ A different baseline, Opus 4.7 at 19.7%, gives 5.32×. That is a reason to ask t
 
 ClaimCheck gives an editor the original wording, the source, the arithmetic and a question to resolve before publication. It groups repeated claims so one correction can be tracked across documents.
 
-## Try it in a minute
+## Review a report
 
-Open **Check a claim**, choose **Code summary omissions** and try these illustrative examples.
+[Open the workspace](https://denisetorres.netlify.app/claimcheck-tool.html#check). The Opus 4.8 example uses three rows from the chart and a paraphrase of the published comparison. All imported files are processed in your browser. No account or model API is required.
 
-| Button | What to look for |
-| --- | --- |
-| Change baseline | The example applies 7.46× to Sonnet 4.6. Its omission rate is 65.2%. The checker recalculates 65.2 ÷ 3.7 and flags the discrepancy. |
-| Recalculate | The same comparison now states 17.62×, which agrees with the displayed rates. |
-| % vs. points | A drop from 27.6% to 3.7% equals 23.9 percentage points, or 86.6% relative to the original rate. |
+1. **Review table.** Choose a page from a PDF, drop in a cropped screenshot or paste a spreadsheet column with labels. CSV, TSV and plain text also work. Use the PDF text layer for tables. Select **Read as image** for a chart with printed rates. Choose one rate column at a time and check the extracted labels and decimal places before continuing.
+2. **Check summary.** Choose a focus and indicate whether lower or higher is better. Paste or import the related prose, using the labels in the table and one comparison per sentence. Supply a missing baseline only when supported by context. Add the source page, figure and any notes. Review the proposed calculations before adding the table.
+3. **Reference sheet.** Each comparison has the source values, an improvement factor, a signed relative change, and a signed percentage-point difference. A factor above one means improvement. The signed differences run from baseline to focus. A wording discrepancy stays visible even after the reviewer accepts the values. Filter, search or open a row to revise its table.
+4. **Find mentions.** Search a full PDF or text document for terms like “fivefold” and related expressions. The Opus 4.8 PDF yields three candidates, including one unrelated cost comparison. Filter by nearby text “Mythos Preview” to see pages 85 and 125. Mark individual passages to add them to the report. A related expression requires an editorial decision.
+5. **Export Excel.** The workbook includes formulas, notes, and a Mentions sheet when passages have been marked. Spreadsheet formulas recalculate when you edit rates. The wording status reflects the moment of export. Recheck the prose in the workspace after changing an input.
 
-To check another report, select **Use my own rates**, enter names and percentages, and choose whether a higher or lower rate is better. Use the same names in each sentence. All calculations run in your browser. Export a JSON record to save the results.
+**Project files.** Tables, summaries, notes and marked passages are saved in this browser. Use Project → Save project to take a JSON copy to another device. The original PDF and unsaved drafts are excluded. Use Project → Clear project on shared devices. Review files can contain sensitive excerpts.
+
+**Limits.** This is a prototype for English percentage comparisons. Confirm printed figures and scope manually. OCR can miss or misread rows, and separate tables can be mixed on a single page. Unlabeled bars cannot establish exact values. Document search uses PDF text, so image-only pages and unusual equivalents can be missed. A result marked Match confirms the checked arithmetic at the printed precision.
+
+[Inspect the seven selected passages](https://denisetorres.netlify.app/claimcheck-examples.html) for the original editorial review and a standalone batch checker.
 
 ## Review results
 
@@ -36,7 +40,15 @@ The omission evaluation used supplied coding transcripts with known problems. Th
 
 ## Run locally
 
-The [standalone HTML](../../public/claimcheck-tool.html) works offline in a current browser. The source below uses Python 3.9+ and Node.js 18+. The core checks require no third-party packages or API keys.
+The [workspace](../../public/claimcheck-lab) uses locally served PDF.js and Tesseract.js assets. Their versions are locked under runtime. To run from the repository root with Node 22.13+ and Python 3.9+, use
+
+```sh
+npm run claimcheck:assets
+node --test examples/claimcheck/tests/*.test.mjs
+python3 -m http.server 8040 --bind 127.0.0.1 --directory public
+```
+
+Visit http://127.0.0.1:8040/claimcheck-tool.html in a current browser. The [seven-example viewer](../../public/claimcheck-examples.html) also works as a standalone HTML file. The separate command-line checker can audit lists of prepared claims without a browser.
 
 From the repository root, run
 
@@ -46,7 +58,7 @@ python3 -B audit.py
 python3 -B audit.py examples/try.txt --metric omission --json
 python3 -B verify.py data/metrics.json examples/claims.json
 python3 -B -m unittest discover -s tests -v
-python3 -B build.py ../../public/claimcheck-tool.html
+python3 -B build.py ../../public/claimcheck-examples.html
 ```
 
 For a review before release, place one comparison per line in a UTF-8 file and run `python3 -B audit.py draft.txt --metric omission --gate`. Use `--data rates.json --metric custom` for a new data source. Provide decimal strings to preserve the precision printed in the report. For example, a reference file for a miss rate could contain
@@ -74,9 +86,11 @@ The browser uses exact integer fractions. The command line repeats the arithmeti
 
 A discrepancy signals a reversed direction or a difference that display rounding cannot explain. The checker asks for review if the labels are unclear, a calculation is undefined, or the original unrounded figures could plausibly support the wording. Rounding bounds describe display precision only. They convey no statistical confidence.
 
-The text parser supports a limited set of English comparisons. Source extraction targets the listed document layouts. The 60 automated tests cover the sample and specific edge cases. They do not estimate accuracy across arbitrary reports.
+The text parser supports a limited set of English comparisons. Source extraction targets the listed document layouts. The 60 Python tests and 32 Node tests cover the sample, import, comparison logic, workbook and search edge cases. They do not estimate accuracy across arbitrary reports.
 
-To test the interface, install Playwright for Python and Chromium, then run `python3 -B tools/browser_test.py ../../public/claimcheck-tool.html`. The test covers four screen widths, both exports, built-in examples, custom rates, direct links and local computation without network requests.
+To exercise the new workspace with Playwright and openpyxl, serve the site as shown above. From the repository root run `python3 examples/claimcheck/tools/workspace_test.py`. Add `--card /path/to/opus48.pdf` for extraction and search against the original 246-page card.
+
+From the examples/claimcheck directory, to test the standalone viewer, install Playwright for Python and Chromium, then run `python3 -B tools/browser_test.py ../../public/claimcheck-examples.html`. The test covers four screen widths, both exports, built-in examples, custom rates, direct links and local computation without network requests.
 
 ---
 

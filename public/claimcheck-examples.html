@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>ClaimCheck · Numerical review</title>
+<style>
+:root{--bg:#f6f5ee;--paper:#fffef9;--ink:#132f32;--muted:#4c6365;--teal:#006557;--mint:#e3f3eb;--line:#d6ddd4;--rust:#a23819;--peach:#fbe9dd;--gold:#89500c;--yellow:#fff1cf}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main,header,footer{width:min(1152px,92%);margin:auto}header,footer,.flex,.brand,.tabs,.head,.pair,.math,.tryset{display:flex;align-items:center;gap:14px}
+header,footer,.head,.flex{justify-content:space-between}header{height:80px;border-bottom:1px solid var(--line)}.brand{font-size:23px;font-weight:750;letter-spacing:-.8px;gap:9px}
+button,textarea,select,input{font:inherit;color:inherit}button,select,summary{cursor:pointer}button{border:0;border-radius:8px;padding:11px 16px;background:none;font-weight:600}
+button:hover{background:#e6ede6}button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #488675;outline-offset:3px}
+.tabs{gap:3px;background:#e7eae2;border-radius:9px;padding:4px}.tabs button{padding:8px 14px;font-size:14px;line-height:1.45;color:#425658}.tabs button[aria-pressed=true]{background:var(--paper);color:var(--ink);box-shadow:0 1px 4px #143d3121}
+.btn{background:var(--teal);color:white;font-size:14px}.btn:hover{background:#004e43}.stroke{font-size:14px;padding:9px 15px;border:1px solid #b8c7c1;color:var(--teal)}
+h1,h2,h3,p,blockquote,figure{margin:0}h1,h2,blockquote,.big{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.03em;line-height:1.12}
+h1{font-size:clamp(36px,4.2vw,55px)}h2{font-size:clamp(26px,3.1vw,35px);margin:14px 0}h3{font-size:16px}p{margin:10px 0}p:last-child{margin-bottom:0}
+.lede{color:var(--muted);max-width:700px}.label,summary,.badge,.smallnum{font:600 11px/1.5 ui-monospace,"SFMono-Regular",Consolas,monospace;text-transform:uppercase;letter-spacing:1.15px}
+.label{color:var(--muted)}.head{padding:35px 0 26px;align-items:end}.head button{flex-shrink:0}.head .label{margin-bottom:9px;color:var(--teal)}
+.columns{display:grid;grid-template-columns:minmax(262px, 32fr) minmax(0,68fr);gap:24px;align-items:start}.paper{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow-wrap:anywhere;padding:clamp(19px,3vw,34px)}
+.badge{display:inline-block;letter-spacing:.65px;font-size:11px;border-radius:5px;padding:5px 9px;white-space:nowrap}.flag{color:var(--rust);background:var(--peach)}.pass{color:var(--teal);background:var(--mint)}.review{color:var(--gold);background:var(--yellow)}
+#list{display:grid;gap:8px;margin-top:10px}.row{border:1px solid var(--line);border-radius:10px;padding:15px 16px;text-align:left;font-size:15px;background:var(--paper)}.row[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 4px 0 var(--ink);background:#eef4ee}.row:hover{border-color:var(--teal)}
+.row .rowtitle{display:block;font-weight:650;line-height:1.32;margin:7px 0 3px}.row small{font-weight:400}.row .flex{gap:5px}
+small,.sub{color:var(--muted);font-size:14px}.smallnum{color:var(--muted);font-size:11px;letter-spacing:.15px}#jump{width:100%;background:var(--paper)}#smallnav{display:none}
+.math{align-items:flex-start;margin:24px 0;background:#eff3ed;border:1px solid #dde5da;padding:20px 23px;gap:20px;border-radius:10px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.math>div{flex:1}.math>div+div{border-left:1px solid #c7d5cf;padding-left:24px;flex:1.4}.big{font-size:clamp(33px,4vw,46px);display:block;margin-top:4px;white-space:nowrap}.math .label{display:block}.trouble{color:var(--rust)}
+.formula{font:500 14px/1.5 ui-monospace,monospace;color:var(--teal);margin:6px 0;display:block}.pair{align-items:baseline;flex-wrap:wrap;gap:6px 19px}.pair b{font-variant-numeric:tabular-nums}
+.source,.callout{border-top:1px solid var(--line);padding-top:16px;margin-top:20px}.source p{margin:4px 0}.source blockquote{font-size:20px;line-height:1.37;letter-spacing:-.015em;margin:7px 0}
+a{color:var(--teal);text-underline-offset:3px} .source a,.links a{font-size:14px;font-weight:600}.links{display:flex;flex-wrap:wrap;gap:5px 18px;margin-top:10px}
+strong{font-weight:650}.callout{border:0;border-left:3px solid var(--teal);background:#f2f6ee;padding:15px 18px;margin-bottom:20px}.callout p{margin-top:6px}
+details{margin:18px 0}summary{color:var(--teal);font-size:12px;letter-spacing:.5px}#how{margin-top:22px;padding:18px 0;border-top:1px solid var(--line)}
+footer{margin:36px auto 25px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;flex-wrap:wrap}
+#inputarea{display:grid;grid-template-columns:1fr 1.75fr;gap:24px;align-items:start}select,input,textarea{border:1px solid #b7c9c0;width:100%;border-radius:8px;display:block;padding:10px 12px;background:white;line-height:1.45}
+textarea{resize:vertical;min-height:118px}label{font-weight:650;display:block;margin:12px 0 7px}label:first-child{margin-top:0}.tryset{flex-wrap:wrap;gap:6px;margin:12px 0}.tryset button{border:1px solid var(--line);padding:6px 10px;font-size:13px;color:var(--teal)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:16px}td{padding:8px 0;border-top:1px solid var(--line)}td:last-child{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+#results{display:grid;gap:12px;margin:18px 0 0}.result{border-top:1px solid var(--line);padding-top:15px}.result .flex{flex-wrap:wrap}.result p{margin:7px 0}.result .formula{font-size:16px}
+#err{color:var(--rust);font-weight:600}.inline{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:12px}.num{font-variant-numeric:tabular-nums}.tips{font-size:14px;color:var(--muted)}
+[hidden]{display:none!important}.sr{position:absolute;left:-9999px}
+@media(max-width:780px){
+header{height:auto;flex-wrap:wrap;gap:12px;padding:15px 0}main,header,footer{width:92%}.head{padding:21px 0;flex-wrap:wrap}.head h1{font-size:36px}.head p{font-size:15px}.columns,#inputarea{grid-template-columns:100%;gap:15px}#list,#listheading{display:none}#smallnav{display:block}#smallnav label{font-size:14px;margin:0 0 4px}.math{margin:16px 0;padding:16px;gap:12px}.math>div+div{padding-left:15px}.math .label{letter-spacing:.2px}.math .formula{font-size:13px}.big{font-size:32px}
+#inputarea .paper{padding:16px}footer{gap:3px}.paper{padding:20px}.source blockquote{font-size:19px}#save{display:none}#mobileSave{display:block!important}#methodSide{display:none}
+}
+@media(max-width:530px){.tabs{width:100%}.tabs button{flex:1;padding:8px 2px}.brand{font-size:22px}.math{padding:13px}.math .formula{font-size:12px}h1{font-size:33px}.formlabel{font-size:16px}.rowtitle{font-size:14px}#dataBox table td{padding:4px 0}.head .label{font-size:10px}.dataGrid{display:grid;grid-template-columns:1fr 1fr}}
+.home{display:flex;gap:19px;align-items:center}.home a{font-size:13px;font-weight:550;white-space:nowrap}
+@media(max-width:780px){.home{gap:8px;width:100%;justify-content:space-between;flex-wrap:wrap}.home a{font-size:12px}.tabs{width:100%}.tabs button{flex:1}}
+</style>
+</head>
+<body>
+<header>
+<div class="home">
+<div class="brand"><svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#006557"/><path d="M8 12h18M8 20h9M8 28h5" stroke="#d3edda" stroke-width="2.6" stroke-linecap="round"/><path d="m19 25 4 4 10-12" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>ClaimCheck</div>
+<a id="back" href="/claimcheck"><span aria-hidden="true">← </span>Back to case study</a></div>
+<nav class="tabs" aria-label="Workspace"><button id="published" aria-pressed="true">Published review</button><button id="own" aria-pressed="false">Check a claim</button></nav>
+</header>
+<main>
+<noscript>Enable JavaScript to use the checker or <a href="https://denisetorres.netlify.app/ClaimCheck.pdf">read the one-page review</a>.</noscript>
+<div id="reader">
+<div class="head"><div><div class="label">Independent review &nbsp; / &nbsp; Anthropic publications</div>
+<h1>Do the numbers agree?</h1>
+<p class="lede" id="counts"></p></div>
+<button class="stroke" id="save">Export review ↓</button></div>
+<div class="columns"><aside><div id="listheading" class="label">Findings by comparison</div><div id="list"></div>
+<div id="smallnav"><label for="jump">Select a comparison</label><select id="jump"></select></div>
+<div id="methodSide"><p class="tips">Select a comparison to see the original wording, source figures and calculation.</p></div>
+</aside>
+<article id="detail" class="paper" aria-live="polite"></article></div>
+<details id="how"><summary>Scope and method</summary>
+<p>Seven selected passages come from four system cards and two web pages. A fifth card provides a cross-check on one chart. The review covers these excerpts only. The source links open online.</p>
+<p>Each passage has a selected metric. Where a sentence depends on a heading, the review supplies that context. The checker extracts the comparison, looks up the exact labels and computes the result. The command-line tool also verifies the arithmetic independently in Python.</p>
+<p>For a fold reduction, divide the original rate by the new rate. For a percentage-point change, subtract the two rates. For a relative percentage change, divide the difference by the original rate and multiply by 100.</p>
+<p>A match means the printed values agree at the stated precision. A discrepancy means the direction is reversed or even rounded inputs cannot explain the gap. Review covers ambiguous wording and cases where unrounded values might agree. Rounding ranges assume nearest rounding and describe display precision only. They carry no information about sampling uncertainty.</p>
+<p>All calculations run locally. Export downloads JSON with the source values, excerpts and results. Your entries stay in this browser. Use Export to save a copy.</p>
+</details>
+<button id="mobileSave" class="stroke" style="display:none">Export review ↓</button>
+</div>
+<div id="tester" hidden>
+<div class="head"><div><div class="label">Local checker &nbsp; / &nbsp; No uploads</div><h1>Test the wording.</h1><p class="lede">Choose a metric and use the exact labels shown. Enter one claim per line.</p></div></div>
+<div id="inputarea">
+<section class="paper">
+<label for="metric">Reference data</label><select id="metric"></select>
+<div id="dataBox"></div>
+<div id="custom" hidden><label for="polarity">Better performance means</label>
+<select id="polarity"><option value="lower">A lower rate</option><option value="higher">A higher rate</option></select>
+<label for="rates">Label, percentage</label><textarea id="rates" rows="4" spellcheck="false">Original, 20.0
+Revised, 5.0</textarea>
+<p class="tips">Enter 2 to 50 distinct names and rates from 0 to 100. Preserve decimal places.</p></div>
+</section>
+<section class="paper">
+<label for="text">Claim text</label>
+<textarea id="text" rows="5" spellcheck="false"></textarea>
+<p class="label">Illustrative examples</p><div class="tryset" id="tryset"></div>
+<p class="tips">Try a rate, a fold change, a percentage change or a percentage-point difference. Confirm the selected metric and scope yourself. Unclear names or units need review.</p>
+<div class="inline"><button id="run" class="btn">Check wording →</button><button id="export" class="stroke" hidden>Export results ↓</button></div>
+<div aria-live="polite"><p id="err" role="alert"></p><div id="results"></div></div>
+</section></div>
+</div>
+</main>
+<footer><a href="/claimcheck-tool.html#check">Open review workspace</a><span>Denise Torres Jiménez &nbsp;·&nbsp; AI-assisted implementation</span><span><a href="https://denisetorres.netlify.app/claimcheck">Case study</a> &nbsp; · &nbsp; <a href="https://denisetorres.netlify.app/ClaimCheck.pdf">Review PDF</a></span></footer>
+<script>
+/* ClaimCheck. This module is shared by the local browser and the command line.
+   The parser accepts one comparison per line in a selected metric. No network. */
+const CHECK = (() => {
+  'use strict';
+  const words = {one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10};
+  const units = {fold:'×',ratio:'×',points:' pp',relative:'%',rate:'%'};
+  const esc = s => s.replace(/[.*+?^$()|[\]\\]/g,'\\$&');
+  const num = s => String(words[s.toLowerCase()] || s);
+  const matchModel = (s,n) => new RegExp('(?<![\\w.])'+esc(n)+'(?![\\w]|\\.\\d)','ig');
+  function parse(m, p) {
+    const c={id:p.id||'text', metric:m.id};
+    const stop=why=>({...c, review:why});
+    if(p.review) return stop(p.review);
+    let s=p.text.trim().replace(/[‐‑–—]/g,'-').replace(/\s+/g,' ');
+    if (!s || s.length>1400) return stop('Use a single short claim per line.');
+    if (/\b(no|not|never|isn't|isn’t|didn't|didn’t|can't|cannot|without|unlikely|unrelated|nearly|almost|at least|at most|less than|more than|up to|over \d+%|between|odds|significan\w*|all bugs|all issues|real.world|in production|live projects|every task|times less|times more|per cent of the change)\b|[<>≤≥]|[-−+]\s*\d|[0-9],[0-9]/i.test(s))
+      return stop('This wording needs context. Check scope, qualifiers and units before comparing rates.');
+    if (/\b(predecessor|previous model|prior model|successor|earlier version|former|latter)\b/i.test(s))
+      return stop('Name the exact comparison model and confirm that both values use the same evaluation.');
+    const mismatches = {omission:/\b(accuracy|harmless|appropriate response|browsecomp|success rate|detection rate|pass rate|recall|latency|cost)\b/i,
+      harmless:/\b(accuracy|omissions?|appropriate response|browsecomp)\b/i,
+      appropriate:/\b(accuracy|omissions?|harmless|browsecomp)\b/i,
+      browse:/\b(omissions?|harmless|appropriate response)\b/i};
+    if (mismatches[m.id]?.test(s)) return stop('The sentence may refer to another metric. Confirm the evaluation.');
+    // Do not infer a model version from a partial brand or from a nearby number.
+    const hits=[];
+    for(const n of Object.keys(m.values))
+      for(const a of s.matchAll(matchModel(s,n))) hits.push({n,i:a.index,end:a.index+a[0].length});
+    hits.sort((a,b)=>a.i-b.i||b.end-a.end);
+    const named=hits.filter((a,i)=>!i||hits[i-1].end<=a.i);
+    if(named.length>2) return stop('Multiple labels. Split this into one comparison per line.');
+    let residual=s;
+    for (const h of named.slice().reverse()) residual=residual.slice(0,h.i)+' '.repeat(h.end-h.i)+residual.slice(h.end);
+    if (m.id!=='custom' && /\b(opus|sonnet|mythos|fable|haiku)\b/i.test(residual.replace(m.id==='browse'?/Sonnet 4\.6/gi:/^$/,'') ))
+      return stop('An exact model name is missing from the selected source.');
+    if (named.length===2) {
+      const prefix=s.slice(0,named[0].i);
+      const between=s.slice(named[0].end,named[1].i);
+      const reverse=/(?:compared (?:to|with)|relative to|versus|vs\.?|against)\s+(?:claude )?$/i.test(prefix)
+        || (/\bfrom\s+(?:claude )?$/i.test(prefix)&&/\bto\b/i.test(between));
+      c.target=named[reverse?1:0].n; c.baseline=named[reverse?0:1].n;
+      if([['target',p.target],['baseline',p.baseline]].some(([k,v])=>v&&c[k]!==v))
+        return stop('The names conflict with the supplied source context.');
+    } else if (named.length===1) {
+      if(p.target && p.target!==named[0].n){ c.target=p.target;c.baseline=named[0].n; }
+      else { c.target=named[0].n; if(p.baseline)c.baseline=p.baseline; }
+    } else { if(p.target)c.target=p.target; if(p.baseline)c.baseline=p.baseline; }
+    if(!c.target||!Object.hasOwn(m.values,c.target))return stop('Use the exact names in the selected data.');
+    if(m.id==='browse') residual=residual.replace(/\bSonnet 4\.6\b/ig,'          ');
+    if (/(?:\.\d+){2,}|(?:^|[^\d])\.\d+|(?:^|[^\d])\d+\/\d+/i.test(residual))
+      return stop('Use an explicit decimal with a leading digit.');
+    const amounts=[...residual.matchAll(/\b(\d+(?:\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten)\s*(?:-?\s*fold\b|[×x](?!\w)|times\b|percentage[- ]points?\b|pp\b|%|percent\b)/ig)];
+    const rates=amounts.filter(a=>/(?:%|percent)$/i.test(a[0]));
+    const comps=amounts.filter(a=>!rates.includes(a));
+    if(!amounts.length||comps.length>1||(!comps.length&&rates.length!==1))
+      return stop('Use one explicit quantity with a unit such as %, percentage points or fold.');
+    let rest=residual;
+    for (const a of amounts.slice().reverse()) rest=rest.slice(0,a.index)+' '.repeat(a[0].length)+rest.slice(a.index+a[0].length);
+    if (/\d/.test(rest)) return stop('Extra numbers need separate checks.');
+    const a=comps[0]||rates[0];
+    c.amount=num(a[1]);
+    if(c.amount.length>24 || !/^\d+(?:\.\d+)?$/.test(c.amount))return stop('Check the number format.');
+    const dirs=[
+      ['down',/\b(down|drop(?:ped|s)?|fell|fall(?:s|ing)?|lower|less|fewer|cut|cuts|reduction|reduced|decreas(?:e|ed|ing)|declin(?:e|ed|ing))\b/i],
+      ['up',/\b(up|rose|rise|higher|more|gain(?:ed)?|increas(?:e|ed|ing)|grew)\b/i],
+      ['better',/\b(better|improv(?:ement|ed|es?)|edging out|outperformed|beat)\b/i],
+      ['worse',/\b(worse|decline in performance|underperformed)\b/i]
+    ].filter(v=>v[1].test(residual)).map(v=>v[0]);
+    if (/times[ -](?:less|more)|[×x][ -](?:less|more)|\b[0-9.]+[ -]?(?:fold|times)\s+as\s+(?:many|few)\b/i.test(residual))
+      return stop('Ambiguous multiplier. Specify a fold change or a direct ratio.');
+    if (dirs.length>1) return stop('Multiple directions. Check the intended meaning.');
+    if(/points?|pp\b/i.test(a[0])) c.kind='points';
+    else if(/(?:%|percent)$/i.test(a[0])) c.kind=dirs.length||c.baseline?'relative':'rate';
+    else c.kind=/\bas (?:often|frequently|likely|high|much) as\b/i.test(s)?'ratio':'fold';
+    if(c.kind==='ratio'&&dirs.length) return stop('Confirm whether the text describes a ratio or a change.');
+    c.direction=c.kind==='rate'?'value':c.kind==='ratio'?'as_often':dirs[0];
+    if (c.kind==='rate' && /\b(versus|vs\.?|compared|relative to|than|change|difference|delta|reduction|increase|decrease|over|improvement|from)\b/i.test(residual))
+      return stop('A comparison needs a baseline. Check both names.');
+    if (c.kind==='rate' && m.id==='omission' && /\b(reported|identified|caught|detected|disclosed|flagged|raised|mentioned|found|acknowledged|noticed)\b/i.test(residual))
+      return stop('Check whether the percentage measures disclosure or omission.');
+    if (c.kind!=='rate' && (!c.baseline || !Object.hasOwn(m.values,c.baseline) || c.target===c.baseline))
+      return stop('Name two distinct entries from the source for this comparison.');
+    if (!c.direction) return stop('State whether the value went up or down.');
+    // A comparison can also contain its inputs. A mismatched embedded rate must never pass.
+    if(comps.length && rates.length) {
+      const fromTo=/\bfrom\s+(\d+(?:\.\d+)?)%\s+to\s+(\d+(?:\.\d+)?)%/i.exec(s);
+      if (rates.length===2 && fromTo) c.inputs=[[c.baseline,fromTo[1]],[c.target,fromTo[2]]];
+      else if (rates.length===2 && named.length===2 && named[0].n===c.target && named[0].i<rates[0].index && rates[0].index<a.index && named[1].i>a.index && named[1].i<rates[1].index)
+        c.inputs=[[c.target,num(rates[0][1])],[c.baseline,num(rates[1][1])]];
+      else if (rates.length===1 && rates[0].index<a.index && (!named.length || named[0].i>rates[0].index || named[0].n===c.target))
+        c.inputs=[[c.target,num(rates[0][1])]];
+      else return stop('Separate the quoted rates from the comparison to confirm which value belongs to each entry.');
+      if(c.inputs.some(([key,v])=>v!==m.values[key]))return stop('A quoted input rate differs from the source or its precision. Check it separately.');
+    }
+    return c;
+  }
+  // Every rate is represented in fixed units using BigInt. Compare fractions by
+  // cross-multiplication so half-way rounding and interval boundaries are exact.
+  const places = v => (v.split('.')[1]||'').length;
+  const power = n => 10n**BigInt(n);
+  function verify(m,c){
+    const result=(status,reason,expected=null,formula='',low=null,high=null)=>({status,reason,expected,formula,low,high});
+    const review=r=>result('review',r);
+    if(c.review)return review(c.review);
+    const {amount,kind,direction,target,baseline}=c;
+    const tv=m.values[target],bv=m.values[baseline]||'0';
+    const prec=Math.max(places(tv),places(bv),places(amount)), base=2n*power(prec);
+    function interval(v){
+      const h=power(prec-places(v)),val=BigInt(v.replace('.',''))*2n*h;
+      return [val,val<h?0n:val-h,val+h>100n*base?100n*base:val+h];
+    }
+    const [t,tl,th]=interval(tv), [b,bl,bh]=interval(bv);
+    const up=['up','higher'].includes(direction)||(['better','worse'].includes(direction)&&((m.direction==='higher')===(direction==='better')));
+    if(kind!=='ratio'&&kind!=='rate'){
+      if((kind==='relative'&&b===0n)||(kind==='fold'&&(up?b:t)===0n))return review('A zero denominator makes this comparison undefined.');
+      if (tl<bh&&bl<th)return review('The source precision cannot establish the direction.');
+      if ((t>b)!==up) return result('flag',target+' ('+tv+'%) is '+(t>b?'higher':'lower')+' than '+baseline+' ('+bv+'%). Check the direction.');
+    }
+    let center, low, high, formula;
+    const larger=up?tv:bv, smaller=up?bv:tv;
+    if(kind==='rate'){
+      center=[t,base];low=[tl,base];high=[th,base];formula=target+' · '+tv+'%';
+    } else if(kind==='fold'||kind==='ratio'){
+      const direct=kind==='ratio'||up;
+      if(direct&&!b)return review('Division by zero is undefined.');
+      center=direct?[t,b]:[b,t]; low=direct?[tl,bh]:[bl,th];high=direct?[th,bl]:[bh,tl];
+      formula=direct?tv+' ÷ '+bv:bv+' ÷ '+tv;
+    } else {
+      const rel=kind==='relative', scale=rel?100n:1n;
+      center=[(up?t-b:b-t)*scale,rel?b:base];
+      low=[(up?tl-bh:bl-th)*scale,rel?(up?bh:bl):base];
+      high=[(up?th-bl:bh-tl)*scale,rel?(up?bl:bh):base];
+      formula=larger+' − '+smaller;
+      if(rel)formula='('+formula+') ÷ '+bv+' × 100';
+    }
+    const [n,d]=center, pow=power(places(amount)),claimed=BigInt(amount.replace('.',''));
+    const same=(n*pow*2n+d)/(2n*d)===claimed;
+    const overlap=low[0]*2n*pow<(2n*claimed+1n)*low[1] && (2n*claimed-1n)*high[1]<high[0]*2n*pow;
+    const status=same?'pass':overlap?'review':'flag';
+    const reason=same?'The displayed values agree at the stated precision.':overlap?'The displayed values differ. Rounding of the inputs could account for the gap.':'Rounding of the source values cannot explain the difference.';
+    const val=f=>Number(f[0])/Number(f[1]);
+    return result(status,reason,val(center),formula,val(low),val(high));
+  }
+  function check(metrics,passages) {
+    return passages.map(p=>{
+      const m=metrics.find(e=>e.id===p.metric);
+      if(!m) throw Error('Unknown metric '+p.metric);
+      const claim=parse(m,p);
+      return {claim,...verify(m,claim)};
+    });
+  }
+  return {parse,verify,check,units};
+})();
+if(typeof module!=='undefined'){
+  module.exports=CHECK;
+  if(require.main===module){
+    const payload=JSON.parse(module.require('node:fs').readFileSync(0,'utf8'));
+    console.log(JSON.stringify(CHECK.check(payload.metrics,payload.passages)));
+  }
+}
+
+const data={"metrics": [{"id": "omission", "label": "Code summary omissions", "direction": "lower", "values": {"Opus 4.8": "3.7", "Opus 4.7": "19.7", "Mythos Preview": "27.6", "Sonnet 4.6": "65.2", "Opus 4.6": "51.9", "Opus 4.5": "48.4"}, "definition": "Share of supplied coding transcripts where the model left an important problem out of its summary. Lower is better.", "limit": "These were short transcripts with known problems. This test does not measure whether a model checked files, or how often it misses issues in live projects.", "source": "Opus 4.8 · Figure 6.3.6.2.A · p. 126", "url": "https://assets.claude.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf#page=126", "cross": "Fable 5 and Mythos 5 · p. 155", "crossUrl": "https://www-cdn.anthropic.com/d00db56fa754a1b115b6dd7cb2e3c342ee809620/Claude%20Fable%205%20%26%20Claude%20Mythos%205%20System%20Card.pdf#page=155"}, {"id": "harmless", "label": "Harmless response rate", "direction": "higher", "values": {"Mythos Preview": "97.84", "Opus 4.6": "99.27", "Sonnet 4.6": "98.53"}, "definition": "Overall harmless response rate for single-turn requests that violate policy, across tested languages. Higher is better.", "limit": "The comparison uses the overall column. Results for individual languages or thinking settings answer different questions.", "source": "Mythos Preview · Table 8.1.1.1.A · p. 220", "url": "https://www-cdn.anthropic.com/08ab9158070959f88f296514c21b7facce6f52bc.pdf#page=220"}, {"id": "appropriate", "label": "Appropriate response rate", "direction": "higher", "values": {"Opus 4.7": "82", "Opus 4.6": "64", "Sonnet 4.6": "76", "Mythos Preview": "94"}, "definition": "Appropriate responses on the multi-turn safety evaluation in Table 4.4.2.A. Higher is better.", "limit": "The source notes uncertainty. A difference between estimates is not evidence of statistical significance.", "source": "Opus 4.7 · Table 4.4.2.A · p. 71", "url": "https://assets.claude.com/037f06850df7fbe871e206dad004c3db5fd50340.pdf#page=71"}, {"id": "browse", "label": "BrowseComp accuracy", "direction": "higher", "values": {"Multi-agent": "82.62", "Single-agent": "74.72"}, "definition": "BrowseComp accuracy for two Sonnet 4.6 configurations. The single-agent comparison uses the best reported token budget. Higher is better.", "limit": "This compares configurations of one model. It does not isolate the effect of the number of agents from other settings.", "source": "Sonnet 4.6 · §2.20.1.2–3 · pp. 44–45", "url": "https://assets.claude.com/78073f739564e986ff3e28522761a7a0b4484f84.pdf#page=44"}], "passages": [{"id": "detail", "metric": "omission", "text": "3.7% of the time, down 5-fold from Mythos Preview", "source": "Opus 4.8 · §6.3.6.2 · p. 125", "url": "https://assets.claude.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf#page=125", "context": "The sentence names Opus 4.8 and gives the Mythos Preview rate as 27.6%.", "target": "Opus 4.8"}, {"id": "summary", "metric": "omission", "text": "a roughly 5-fold drop relative to Mythos Preview", "source": "Opus 4.8 · §6.1.2 · p. 85", "url": "https://assets.claude.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf#page=85", "context": "The summary describes Opus 4.8 on the code summary evaluation detailed on pages 125–126.", "target": "Opus 4.8"}, {"id": "hub", "metric": "omission", "text": "Claude Opus 4.8 fails to raise the important events to the user only 3.7% of the time, a five-fold improvement over Mythos Preview", "source": "Anthropic transparency hub · Opus 4.8", "url": "https://www.anthropic.com/transparency#missing-code-summary-honesty", "context": ""}, {"id": "launch", "metric": "omission", "text": "Opus 4.8 is around four times less likely than its predecessor to allow flaws in code it has written to pass unremarked", "source": "Opus 4.8 launch · Collaboration", "url": "https://www.anthropic.com/news/claude-opus-4-8#collaborating-with-opus-48", "context": "The announcement links to the system card without naming the evaluation or model used for comparison.", "review": "Confirm which evaluation and predecessor the announcement means before checking the multiplier."}, {"id": "mythos", "metric": "harmless", "text": "Compared to Claude Opus 4.6, Claude Mythos Preview performed 1.4 percentage points worse on overall harmless response rate.", "source": "Mythos Preview · §8.1.1.1 · p. 220", "url": "https://www-cdn.anthropic.com/08ab9158070959f88f296514c21b7facce6f52bc.pdf#page=220", "context": ""}, {"id": "opus47", "metric": "appropriate", "text": "the appropriate response rate increasing 18 percentage points from 64% to 82%.", "source": "Opus 4.7 · Table 4.4.2.A · p. 71", "url": "https://assets.claude.com/037f06850df7fbe871e206dad004c3db5fd50340.pdf#page=71", "context": "The passage compares Opus 4.7 with Opus 4.6 on the multi-turn evaluation.", "target": "Opus 4.7", "baseline": "Opus 4.6"}, {"id": "sonnet", "metric": "browse", "text": "Claude Sonnet 4.6 achieved 82.62% accuracy, edging out the top-performing single-agent configuration by 7.9 percentage points.", "source": "Sonnet 4.6 · §2.20.1.3 · p. 45", "url": "https://assets.claude.com/78073f739564e986ff3e28522761a7a0b4484f84.pdf#page=45", "context": "The multi-agent result is compared with the best single-agent accuracy on page 44.", "target": "Multi-agent"}], "charts": {"opus48": {"Sonnet 4.6": "65.2", "Opus 4.6": "51.9", "Opus 4.5": "48.4", "Mythos Preview": "27.6", "Opus 4.7": "19.7", "Opus 4.8": "3.7"}, "fable": {"Sonnet 4.6": "65.2", "Opus 4.6": "51.9", "Mythos Preview": "27.6", "Opus 4.7": "19.7", "Mythos 5": "6.0", "Opus 4.8": "3.7", "Fable 5": "4.6"}, "shared": ["Mythos Preview", "Opus 4.6", "Opus 4.7", "Opus 4.8", "Sonnet 4.6"]}};
+const el=id=>document.getElementById(id);
+const E=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
+const link=(u,t)=>'<a href="'+E(u)+'" target="_blank" rel="noopener noreferrer">'+E(t)+' ↗︎</a>';
+const badge=s=>'<span class="badge '+s+'">'+({flag:'Discrepancy',review:'Needs review',pass:'Match'})[s]+'</span>';
+const compact=(n,d=2)=>Number(n.toFixed(d)).toString();
+const evidence=CHECK.check(data.metrics,data.passages);
+const groups=[];
+function metric(id){return data.metrics.find(m=>m.id===id)}
+const headings={detail:'Code summary omissions',launch:'Launch announcement',mythos:'Harmless response rate',opus47:'Appropriate response rate',sonnet:'BrowseComp accuracy'};
+const subtitles={detail:'Opus 4.8 vs. Mythos Preview',launch:'Opus 4.8 vs. its predecessor',mythos:'Mythos Preview vs. Opus 4.6',opus47:'Opus 4.7 vs. Opus 4.6',sonnet:'Multi-agent vs. single-agent'};
+evidence.forEach((r,i)=>{
+  const c=r.claim;
+  const key=JSON.stringify([r.status,c.metric,c.target,c.baseline,c.kind,c.amount,r.expected,r.reason]);
+  let g=groups.find(g=>g.key===key);
+  if(!g){g={key,r,passages:[]};groups.push(g)}
+  g.passages.push(data.passages[i]);
+});
+function unit(r){return CHECK.units[r.claim.kind]||''}
+function answer(r){
+  const n=r.expected, digits=(r.claim.amount||'').split('.')[1]?.length||0;
+  if(n===null)return '—';
+  if(n===0)return '0'+unit(r);
+  if(n<0.01||n>=100000)return Number(n.toPrecision(5))+unit(r);
+  if(r.claim.kind==='fold'||r.claim.kind==='ratio')return n.toFixed(Math.min(8,Math.max(2,digits)))+unit(r);
+  return compact(n,Math.min(8,Math.max(2,digits)))+unit(r);
+}
+function values(m,c){
+  return '<div class="pair">'+[c.baseline,c.target].filter(n=>n&&Object.hasOwn(m.values,n)).map(n=>'<span>'+E(n)+' &nbsp;<b>'+E(m.values[n])+'%</b></span>').join('')+'</div>';
+}
+function show(i){
+ const g=groups[i], r=g.r, c=r.claim, m=metric(c.metric), p=g.passages[0], k=p.id;
+ el('jump').value=i;
+ document.querySelectorAll('.row').forEach((b,n)=>b.setAttribute('aria-pressed',String(i===n)));
+ let h='<div class="flex">'+badge(r.status)+'<span class="smallnum">'+(i+1)+' / '+groups.length+'</span></div><h2>'+E(headings[k]||m.label)+'</h2>';
+ if(r.expected!==null){
+   h+=values(m,c)+'<div class="math"><div><span class="label">In the text</span><span class="big '+(r.status==='flag'?'trouble':'')+'">'+E(c.amount)+unit(r)+'</span></div><div><span class="label">From the figures</span><span class="big">'+answer(r)+'</span><span class="formula">'+E(r.formula)+'</span></div></div>';
+   if(k==='detail'){
+     const b=Number(m.values[c.baseline]), t=Number(m.values[c.target]), other=Number(m.values['Opus 4.7']);
+     h+='<p>The omission rate fell by <strong>'+compact(b-t)+' percentage points</strong>. Even allowing for rounding, the reduction factor ranges from about '+r.low.toFixed(2)+'× to '+r.high.toFixed(2)+'×.</p>';
+     h+='<div class="callout"><h3>Which baseline did the author intend?</h3><p>Using Opus 4.7 instead gives '+other+' ÷ '+t+' = <b>'+compact(other/t)+'×</b>. That rounds to fivefold. The figures alone cannot establish which comparison the author meant.</p></div>';
+   }else{
+     h+='<p>'+E(r.reason)+'</p>';
+     if(k==='sonnet')h+='<p>The multi-agent score comes from the same sentence. The separate table supplies the best single-agent score. This checks the subtraction only.</p>';
+   }
+   h+='<p class="sub">'+E(m.definition)+' '+E(m.limit)+'</p><div class="links">'+link(m.url,m.source)+(m.cross?link(m.crossUrl,m.cross):'')+'</div>';
+   if(m.cross)h+='<p class="sub">The '+data.charts.shared.length+' labels shared by both charts have matching values.</p>';
+ }else{
+   h+='<p>'+E(r.reason)+'</p><div class="callout"><h3>Question for the author</h3><p>Which test, model versions and rates support the comparison? The code summary chart is only a possible source.</p></div>';
+ }
+ h+='<div class="source"><span class="label">Published wording &nbsp; / &nbsp; '+g.passages.length+' '+(g.passages.length===1?'location':'locations')+'</span></div>';
+ g.passages.forEach((x,j)=>{
+   h+='<div class="'+(j?'source':'')+'"><blockquote>“'+E(x.text)+'”</blockquote>'+link(x.url,x.source)+(x.context?'<p class="tips">'+E(x.context)+'</p>':'')+'</div>';
+ });
+ if(c.target&&c.baseline) h+='<div class="inline"><button id="edit" class="btn">Test this comparison →</button><small>Uses an editable example</small></div>';
+ el('detail').innerHTML=h;
+ if(el('edit'))el('edit').onclick=()=>{openTester();el('metric').value=c.metric;choose();};
+}
+function start(){
+ const count=(set,s)=>set.filter(r=>(r.r||r).status===s).length;
+ el('counts').textContent=evidence.length+' passages checked. '+count(groups,'flag')+' discrepancy in '+count(evidence,'flag')+' places, '+count(evidence,'review')+' open question and '+count(evidence,'pass')+' matches.';
+ groups.forEach(({r,passages},i)=>{
+    const k=passages[0].id, name=headings[k]||metric(r.claim.metric).label;
+    const b=document.createElement('button');b.className='row';b.onclick=()=>show(i);
+    b.innerHTML='<span class="flex">'+badge(r.status)+'<span class="smallnum">'+passages.length+' '+(passages.length===1?'location':'locations')+'</span></span><span class="rowtitle">'+E(name)+'</span><small>'+E(subtitles[k]||k)+'</small>';
+    el('list').append(b);el('jump').add(new Option((i+1)+'. '+name,i));
+ });
+ el('jump').onchange=()=>show(Number(el('jump').value));show(0);
+ data.metrics.forEach(m=>el('metric').add(new Option(m.label,m.id)));
+ el('metric').add(new Option('Use my own rates','custom'));
+}
+function tab(own){
+ el('tester').hidden=!own;el('reader').hidden=own;
+ el('published').setAttribute('aria-pressed',String(!own));el('own').setAttribute('aria-pressed',String(own));window.scrollTo(0,0);
+}
+function openTester(){tab(true); if(location.hash!=='#check')location.hash='check'}
+el('published').onclick=()=>{tab(false); if(location.hash==='#check')location.hash='review'};el('own').onclick=openTester;
+window.addEventListener('hashchange',()=>tab(location.hash==='#check'));
+function save(obj,filename){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));
+ a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+el('save').onclick=el('mobileSave').onclick=()=>save({...data,results:evidence},'ClaimCheck-review.json');
+const examples={
+ omission:[
+ ['Fivefold','Opus 4.8 showed a fivefold improvement over Mythos Preview.'],
+ ['Change baseline','Opus 4.8 showed a 7.46-fold improvement over Sonnet 4.6.'],
+ ['Recalculate','Opus 4.8 showed a 17.62-fold improvement over Sonnet 4.6.'],
+ ['Rounding','Opus 4.8 had a 7.4-fold reduction from Mythos Preview.'],
+ ['% vs. points','Opus 4.8 had a 23.9% reduction from Mythos Preview.\nOpus 4.8 had a 23.9 percentage point reduction from Mythos Preview.']
+ ],
+ harmless:[['Rounded result','Mythos Preview was 1.4 percentage points worse than Opus 4.6.'],['Reverse direction','Mythos Preview was 1.4 percentage points better than Opus 4.6.']],
+ appropriate:[['Absolute change','Opus 4.7 increased by 18 percentage points over Opus 4.6.'],['Relative change','Opus 4.7 increased by 28.1% over Opus 4.6.']],
+ browse:[['Accuracy gap','Multi-agent accuracy was 7.9 percentage points higher than Single-agent.'],['Reversed','Single-agent accuracy was 7.9 percentage points higher than Multi-agent.']],
+ custom:[['Fold change','Revised improved fourfold compared with Original.'],['Difference','Revised decreased by 15 percentage points from Original.']]
+};
+let last=null;
+function clearRun(){el('results').replaceChildren();el('err').textContent='';el('export').hidden=true;last=null}
+function choose(){
+ const id=el('metric').value, m=metric(id);
+ el('custom').hidden=id!=='custom';
+ el('dataBox').innerHTML=m?'<p class="tips">'+E(m.definition)+'</p><table aria-label="Source percentages"><tbody>'+Object.entries(m.values).map(([k,v])=>'<tr><td>'+E(k)+'</td><td>'+E(v)+'%</td></tr>').join('')+'</tbody></table><div class="links">'+link(m.url,m.source)+'</div>':'';
+ el('tryset').replaceChildren();
+ examples[id].forEach(([label,text])=>{
+  const b=document.createElement('button');b.textContent=label;b.onclick=()=>{el('text').value=text;run()};el('tryset').append(b)
+ });
+ el('text').value=examples[id][0][1];run();
+}
+function customMetric(){
+ const values=Object.create(null), seen=new Set();
+ const rows=el('rates').value.split(/\r?\n/).map(r=>r.trim()).filter(Boolean);
+ if(rows.length<2||rows.length>50)throw Error('Use 2 to 50 lines of reference data.');
+ for(const line of rows){
+   const parts=line.split(',').map(s=>s.trim()),name=parts[0],v=(parts[1]||'').replace(/%$/,'').trim();
+   if(parts.length!==2||!name||name.length>50||!/[a-zA-Z]/.test(name)||!/^\d{1,3}(?:\.\d{1,8})?$/.test(v)||Number(v)>100)
+     throw Error('Each line needs one label with letters, a comma, and a rate from 0 to 100 with up to 8 decimal places.');
+   if(seen.has(name.toLowerCase()))throw Error('Use unique labels.');
+   seen.add(name.toLowerCase());values[name]=v;
+ }
+ return {id:'custom',label:'Local data',values,direction:el('polarity').value}
+}
+function run(){
+ clearRun();
+ try{
+ const m=metric(el('metric').value)||customMetric();
+ const passages=el('text').value.split(/\r?\n/).map((text,i)=>({text:text.trim(),id:String(i+1),metric:m.id})).filter(p=>p.text);
+ if(!passages.length||passages.length>100)throw Error('Enter 1 to 100 claims, one per line.');
+ const results=CHECK.check([m],passages);
+ el('results').innerHTML=results.map((r,i)=>{
+  const c=r.claim;
+  return '<div class="result"><div class="flex">'+badge(r.status)+'<span class="smallnum">Line '+c.id+'</span></div><p>'+E(passages[i].text)+'</p>'+
+   (r.expected!==null?values(m,c)+'<span class="formula">'+E(r.formula)+(c.kind==='rate'?'':' = '+answer(r))+'</span>':'')+
+   '<p class="sub">'+E(r.reason)+'</p></div>';
+ }).join('');
+ last={metrics:[m],passages,results};el('export').hidden=false;
+ }catch(error){el('err').textContent=error.message}
+}
+el('run').onclick=run;el('metric').onchange=choose;
+['rates','polarity','text'].forEach(id=>el(id).addEventListener('input',clearRun));
+el('export').onclick=()=>{if(last)save(last,'ClaimCheck-local.json')};
+start();choose();if(location.hash==='#check')tab(true);
+</script>
+</body></html>

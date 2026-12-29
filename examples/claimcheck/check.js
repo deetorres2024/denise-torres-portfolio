@@ -154,7 +154,7 @@ const CHECK = (() => {
 if(typeof module!=='undefined'){
   module.exports=CHECK;
   if(require.main===module){
-    const payload=JSON.parse(require('fs').readFileSync(0,'utf8'));
+    const payload=JSON.parse(module.require('node:fs').readFileSync(0,'utf8'));
     console.log(JSON.stringify(CHECK.check(payload.metrics,payload.passages)));
   }
 }

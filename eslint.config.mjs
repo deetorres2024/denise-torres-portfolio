@@ -11,6 +11,7 @@ const eslintConfig = defineConfig([
     ".next/**",
     "out/**",
     "build/**",
+    "public/claimcheck-vendor/**",
     "next-env.d.ts",
   ]),
 ]);

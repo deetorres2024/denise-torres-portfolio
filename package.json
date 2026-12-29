@@ -14,7 +14,11 @@
     "start:netlify": "next start",
     "test": "npm run build && node --test tests/rendered-html.test.mjs",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
-    "db:generate": "drizzle-kit generate"
+    "db:generate": "drizzle-kit generate",
+    "claimcheck:assets": "npm ci --prefix examples/claimcheck/runtime --ignore-scripts --omit=optional --no-audit --no-fund && node examples/claimcheck/runtime/prepare.mjs",
+    "prebuild:netlify": "npm run claimcheck:assets",
+    "predev:netlify": "npm run claimcheck:assets",
+    "prebuild": "npm run claimcheck:assets"
   },
   "dependencies": {
     "drizzle-orm": "0.45.2",

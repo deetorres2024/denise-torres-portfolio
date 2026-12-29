@@ -41,3 +41,7 @@ next-env.d.ts
 /.netlify/
 /outputs/
 /work/
+
+# Self-hosted readers copied from the locked npm packages at build time
+/examples/claimcheck/runtime/node_modules/
+/public/claimcheck-vendor/
