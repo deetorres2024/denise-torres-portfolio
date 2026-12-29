@@ -1,0 +1,6 @@
+Opus 4.8 showed a fivefold improvement over Mythos Preview.
+Opus 4.8 showed a 7.46-fold improvement over Sonnet 4.6.
+Opus 4.8 showed a 17.62-fold improvement over Sonnet 4.6.
+Compared with Mythos Preview, Opus 4.8 reduced the omission rate by 23.9 percentage points.
+Opus 4.8 had a 23.9% reduction from Mythos Preview.
+Opus 4.8 improved fourfold over its predecessor.

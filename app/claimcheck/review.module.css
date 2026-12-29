@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+.page {
+  --gold:#c8a97e; --type:#e8e4de; --body:#c6c0b8; --muted:#aaa49d; --line:#302d29;
+  width:min(1100px,90%); margin:auto; color:var(--type);font:400 17px/1.64 'DM Sans',Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.page *{box-sizing:border-box}
+.page :is(h1,h2,h3,p,figure,blockquote,dl,dt,dd){margin:0}
+.page a{color:var(--gold);text-decoration:none}
+.page a:hover{color:white}
+.page :is(a,button,summary):focus-visible{outline:2px solid var(--gold);outline-offset:5px}
+.page .skip{position:absolute;top:-100px;background:black;padding:12px}.page .skip:focus{top:0}
+.nav,.foot,.nav nav,.actions,.sources,.formula{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.nav,.foot{justify-content:space-between;padding:24px 0;border-bottom:1px solid var(--line)}
+.page .signature{font:500 29px/1.2 'Cormorant Garamond',Georgia,serif;color:var(--type)}
+.nav nav,.label,.foot,.primary,.secondary,.figure small{font:500 12px/1.6 'JetBrains Mono',monospace;letter-spacing:1.2px;text-transform:uppercase}
+.nav nav a,.foot{color:var(--muted)}
+.label{color:var(--gold);letter-spacing:2px}.label span{color:#907754;padding:0 .35em}
+.page h1,.page h2,.page blockquote,.formula b{font:500 52px/1.05 'Cormorant Garamond',Georgia,serif;letter-spacing:-.02em;text-wrap:balance}
+.lede{padding:clamp(48px,6vw,72px) 0 52px}
+.page h1{font-size:clamp(66px,9vw,112px);line-height:1.08;margin:12px 0 16px}
+.page p{color:var(--body);margin-top:16px;text-wrap:pretty}
+.lede p{max-width:720px;font-size:clamp(19px,2vw,24px);line-height:1.48}
+.actions{margin-top:29px;gap:14px 22px}
+.page .primary,.page .secondary{border:1px solid var(--gold);padding:13px 22px;text-align:center;letter-spacing:1.35px;line-height:1.6}
+.page .primary{background:var(--gold);color:#14110c}.page .primary:hover{background:#e1c6a3;color:black}
+.page .secondary:hover{background:#211c16}.secondary span{font-size:10px;margin-left:6px;opacity:.88}
+.page section{padding:clamp(38px,5vw,65px) 0;border-top:1px solid var(--line)}
+.story,.outcomes{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:clamp(36px,6vw,90px)}
+.page h2{font-size:clamp(38px,4.4vw,52px);margin:15px 0 24px}
+.page strong{color:var(--type)}
+.figure{background:#141311;border-top:2px solid var(--gold);padding:clamp(24px,3vw,34px)}
+.figure figcaption,.tally h3{font-size:18px;font-weight:500;line-height:1.4}
+.bars{margin:20px 0 24px;display:grid;gap:12px;font-size:14px}
+.bars>div{display:grid;grid-template-columns:113px 1fr 55px;align-items:center;gap:11px}
+.bars b{text-align:right;font:500 14px 'JetBrains Mono',monospace}
+.rail{height:8px;background:#24221f}.rail>div{height:100%;background:var(--gold)}
+.bars [data-included=false] .rail>div{background:#655f57}.bars [data-included=false]{color:#b6b0aa}
+.bars>div:last-child .rail>div{background:var(--type)}
+.figure .label{border-top:1px solid #37332e;padding-top:18px;font-size:11px}
+.switch{display:grid;grid-template-columns:1fr 1fr;margin:10px 0 16px}
+.switch button{background:transparent;color:var(--type);font:500 14px/1.4 'DM Sans',Arial,sans-serif;padding:12px 5px;cursor:pointer;border:1px solid #6b6051}
+.switch button[aria-pressed=true]{background:#362e24;border-color:var(--gold);color:#eecea0}
+.switch button:hover{border-color:var(--gold)}
+.formula{gap:12px;font:400 18px 'JetBrains Mono',monospace;letter-spacing:-.5px}
+.formula b{font-size:48px;color:#e7c79c;font-variant-numeric:lining-nums tabular-nums}
+.figure p{margin:10px 0 15px;font-size:15px;line-height:1.55;min-height:4.65em}
+.figure small{display:block;text-transform:none;font-size:11px;color:var(--muted);letter-spacing:0}
+.sources{margin-top:24px;gap:10px 21px}
+.sources a,.under{font-size:15px;font-weight:500;border-bottom:1px solid #806b50;line-height:1.6}
+.page blockquote{max-width:900px;font-size:clamp(27px,3.3vw,38px);line-height:1.27;color:#e3c39a;margin:26px 0 28px;text-wrap:pretty}
+.note p,.method p{max-width:770px}
+.tally{padding-top:8px}
+.page dl{margin:15px 0 20px}
+.tally dl>div{display:flex;align-items:center;gap:23px;padding:14px 0;border-bottom:1px solid var(--line)}
+.tally dt{font:500 42px/1 'Cormorant Garamond',Georgia,serif;color:var(--gold);min-width:25px}
+.tally dd{font-size:16px;line-height:1.45;color:var(--body)}
+.method h2{margin-top:0}.method details{margin-top:36px;max-width:840px;font-size:15px}.method summary{cursor:pointer;color:#c1b2a2}
+.foot{font-size:11px;letter-spacing:1px;border-top:1px solid var(--line);border-bottom:none;padding:25px 0 40px}
+@media(max-width:880px){
+  .story,.outcomes{grid-template-columns:1fr}
+  .page{width:min(670px,89%)}
+  .figure p{min-height:0}
+}
+@media(max-width:530px){
+  .page{font-size:16px}
+  .nav{padding:21px 0;gap:10px}.page .signature{font-size:22px}
+  .nav nav{font-size:10px;gap:13px;letter-spacing:.8px}
+  .label{font-size:10px;letter-spacing:1.35px}
+  .lede{padding:42px 0}.page h1{font-size:clamp(51px,16vw,78px)}
+  .page h2{font-size:38px;margin-bottom:20px}
+  .actions,.sources{gap:15px}.page .primary,.page .secondary{padding:12px 12px;font-size:11px;letter-spacing:.7px}
+  .secondary span{margin-left:2px}.sources a,.under{font-size:14px}
+  .figure{padding:22px 17px}.bars>div{grid-template-columns:98px 1fr 48px;gap:8px}
+  .bars,.bars b{font-size:13px}.switch button{font-size:13px}
+  .formula{font-size:16px;gap:8px}.formula b{font-size:41px}.figure small{font-size:10px}
+  .foot{gap:12px}.tally{padding:0}
+}

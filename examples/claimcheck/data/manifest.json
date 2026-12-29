@@ -1,0 +1,143 @@
+{
+  "files": {
+    "opus48.pdf": {
+      "bytes": 20587425,
+      "sha256": "0df5d061b6688c2d5839476620d66960011cb69043185dbed87ed1f68ab76d8f",
+      "pages": {
+        "85": "§6.1.2",
+        "125": "§6.3.6.2",
+        "126": "Figure 6.3.6.2.A"
+      },
+      "chart_check": "Caption and image present. Check bar values visually.",
+      "url": "https://assets.claude.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf"
+    },
+    "fable.pdf": {
+      "bytes": 27001265,
+      "sha256": "d23b49f41fa5f3c523089c75e6718f12b59674d74fa981fd81205daf80c9029a",
+      "pages": {
+        "155": "Figure 6.3.5.2.A"
+      },
+      "chart_check": "Caption and image present. Check bar values visually.",
+      "url": "https://www-cdn.anthropic.com/d00db56fa754a1b115b6dd7cb2e3c342ee809620/Claude%20Fable%205%20%26%20Claude%20Mythos%205%20System%20Card.pdf"
+    },
+    "hub.html": {
+      "bytes": 866766,
+      "sha256": "55c7f9ca28eebde5bf022d4d0b4ae8031cc10a7cf2771ece4671cff0d1dea0b5",
+      "section": "Opus 4.8 / Missing Code Summary Honesty",
+      "url": "https://www.anthropic.com/transparency",
+      "anchor": "#missing-code-summary-honesty"
+    },
+    "launch.html": {
+      "bytes": 189249,
+      "sha256": "d7fe4bf4081e7980a9685cd2bde8d20c5ccbe88fd3dd2c8cc6ce86678c649b57",
+      "section": "Collaborating with Opus 4.8",
+      "url": "https://www.anthropic.com/news/claude-opus-4-8",
+      "anchor": "#collaborating-with-opus-48"
+    },
+    "sonnet46.pdf": {
+      "bytes": 9357601,
+      "sha256": "8eb002f168d59851fa7dabbb6538df13bbf6a0dc652ce91411fa13572c46a4ba",
+      "pages": {
+        "44": "§2.20.1.2",
+        "45": "§2.20.1.3"
+      },
+      "url": "https://assets.claude.com/78073f739564e986ff3e28522761a7a0b4484f84.pdf"
+    },
+    "opus47.pdf": {
+      "bytes": 14231870,
+      "sha256": "a7729a0e5eb61dc6818f553ae3c27ab774411cd5ab4ed7f414456d74a05c26d2",
+      "pages": {
+        "71": "Table 4.4.2.A"
+      },
+      "url": "https://assets.claude.com/037f06850df7fbe871e206dad004c3db5fd50340.pdf"
+    },
+    "mythos.pdf": {
+      "bytes": 23749047,
+      "sha256": "2b1e0097352dc7cf21a564feab3c92dbf96f004b56329cc3976ceb8febe285cc",
+      "pages": {
+        "220": "Table 8.1.1.1.A and prose following 8.1.1.1.B"
+      },
+      "url": "https://www-cdn.anthropic.com/08ab9158070959f88f296514c21b7facce6f52bc.pdf"
+    }
+  },
+  "passages": {
+    "detail": {
+      "file": "opus48.pdf",
+      "page": 125,
+      "locator": "§6.3.6.2",
+      "normalized_text_sha256": "c56951ffa757d9cd0dc8776c5830516f400d1194d885d9b66d1bced9fc9278b1",
+      "excerpt_sha256": "1914d56198bb5adf933ccb7e1a399b8a2e8f892709c4a96c3eeea1fbeeb2deeb"
+    },
+    "summary": {
+      "file": "opus48.pdf",
+      "page": 85,
+      "locator": "§6.1.2",
+      "normalized_text_sha256": "a412eb9e9d5f513bc8f93f13d90dd97a0222cbce38a8848f266f206b2484fbbd",
+      "excerpt_sha256": "a412eb9e9d5f513bc8f93f13d90dd97a0222cbce38a8848f266f206b2484fbbd"
+    },
+    "hub": {
+      "file": "hub.html",
+      "page": null,
+      "locator": "Opus 4.8 / Missing Code Summary Honesty",
+      "normalized_text_sha256": "6a2571c5e40b605f2ff7cdf8c5d38d1b294b7a5f1ef4c4d51ff3b23da70d249f",
+      "excerpt_sha256": "6a2571c5e40b605f2ff7cdf8c5d38d1b294b7a5f1ef4c4d51ff3b23da70d249f"
+    },
+    "launch": {
+      "file": "launch.html",
+      "page": null,
+      "locator": "Collaborating with Opus 4.8",
+      "normalized_text_sha256": "ee2acec13e5e82967c3e2783f42db7d576a0c7faa99336d707e99042c0070f80",
+      "excerpt_sha256": "ee2acec13e5e82967c3e2783f42db7d576a0c7faa99336d707e99042c0070f80"
+    },
+    "sonnet": {
+      "file": "sonnet46.pdf",
+      "page": 45,
+      "locator": "§2.20.1.3",
+      "normalized_text_sha256": "534efd889b0084ed8585dbf18ffffc14fcf6db9a53a0105ec5c94f850c1a3fe3",
+      "excerpt_sha256": "534efd889b0084ed8585dbf18ffffc14fcf6db9a53a0105ec5c94f850c1a3fe3"
+    },
+    "opus47": {
+      "file": "opus47.pdf",
+      "page": 71,
+      "locator": "Table 4.4.2.A",
+      "normalized_text_sha256": "22ad68608c24d2ffabee3da47fb14f5c3f162b0acc2597efa8048cbc05226768",
+      "excerpt_sha256": "22ad68608c24d2ffabee3da47fb14f5c3f162b0acc2597efa8048cbc05226768"
+    },
+    "mythos": {
+      "file": "mythos.pdf",
+      "page": 220,
+      "locator": "Table 8.1.1.1.A and prose following 8.1.1.1.B",
+      "normalized_text_sha256": "c41413ecd89def03532dc027d5d09731152a6d296a4779f27faa91005610bf6e",
+      "excerpt_sha256": "c41413ecd89def03532dc027d5d09731152a6d296a4779f27faa91005610bf6e"
+    }
+  },
+  "evidence": {
+    "sonnet": {
+      "metric": "BrowseComp accuracy",
+      "single_agent": {
+        "1M": "64.69%",
+        "3M": "69.67%",
+        "10M": "74.72%"
+      },
+      "multi_agent": "82.62%",
+      "note": "Multi-agent accuracy is from the claim itself, excluding the footnote alternative."
+    },
+    "opus47": {
+      "metric": "Multi-turn appropriate response rate",
+      "rates": {
+        "Opus 4.7": "82%",
+        "Mythos Preview": "94%",
+        "Sonnet 4.6": "76%",
+        "Opus 4.6": "64%"
+      }
+    },
+    "mythos": {
+      "metric": "Overall harmless response rate",
+      "rates": {
+        "Mythos Preview": "97.84%",
+        "Sonnet 4.6": "98.53%",
+        "Opus 4.6": "99.27%"
+      }
+    }
+  }
+}

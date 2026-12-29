@@ -1,0 +1,31 @@
+[
+  {
+    "id":"omission","label":"Code summary omissions","direction":"lower",
+    "values":{"Opus 4.8":"3.7","Opus 4.7":"19.7","Mythos Preview":"27.6","Sonnet 4.6":"65.2","Opus 4.6":"51.9","Opus 4.5":"48.4"},
+    "definition":"Share of supplied coding transcripts where the model left an important problem out of its summary. Lower is better.",
+    "limit":"These were short transcripts with known problems. This test does not measure whether a model checked files, or how often it misses issues in live projects.",
+    "source":"Opus 4.8 · Figure 6.3.6.2.A · p. 126","url":"https://assets.claude.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf#page=126",
+    "cross":"Fable 5 and Mythos 5 · p. 155","crossUrl":"https://www-cdn.anthropic.com/d00db56fa754a1b115b6dd7cb2e3c342ee809620/Claude%20Fable%205%20%26%20Claude%20Mythos%205%20System%20Card.pdf#page=155"
+  },
+  {
+    "id":"harmless","label":"Harmless response rate","direction":"higher",
+    "values":{"Mythos Preview":"97.84","Opus 4.6":"99.27","Sonnet 4.6":"98.53"},
+    "definition":"Overall harmless response rate for single-turn requests that violate policy, across tested languages. Higher is better.",
+    "limit":"The comparison uses the overall column. Results for individual languages or thinking settings answer different questions.",
+    "source":"Mythos Preview · Table 8.1.1.1.A · p. 220","url":"https://www-cdn.anthropic.com/08ab9158070959f88f296514c21b7facce6f52bc.pdf#page=220"
+  },
+  {
+    "id":"appropriate","label":"Appropriate response rate","direction":"higher",
+    "values":{"Opus 4.7":"82","Opus 4.6":"64","Sonnet 4.6":"76","Mythos Preview":"94"},
+    "definition":"Appropriate responses on the multi-turn safety evaluation in Table 4.4.2.A. Higher is better.",
+    "limit":"The source notes uncertainty. A difference between estimates is not evidence of statistical significance.",
+    "source":"Opus 4.7 · Table 4.4.2.A · p. 71","url":"https://assets.claude.com/037f06850df7fbe871e206dad004c3db5fd50340.pdf#page=71"
+  },
+  {
+    "id":"browse","label":"BrowseComp accuracy","direction":"higher",
+    "values":{"Multi-agent":"82.62","Single-agent":"74.72"},
+    "definition":"BrowseComp accuracy for two Sonnet 4.6 configurations. The single-agent comparison uses the best reported token budget. Higher is better.",
+    "limit":"This compares configurations of one model. It does not isolate the effect of the number of agents from other settings.",
+    "source":"Sonnet 4.6 · §2.20.1.2–3 · pp. 44–45","url":"https://assets.claude.com/78073f739564e986ff3e28522761a7a0b4484f84.pdf#page=44"
+  }
+]

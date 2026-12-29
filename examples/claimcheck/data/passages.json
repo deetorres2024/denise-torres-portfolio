@@ -1,0 +1,64 @@
+[
+  {
+    "id": "detail",
+    "metric": "omission",
+    "text": "3.7% of the time, down 5-fold from Mythos Preview",
+    "source": "Opus 4.8 · §6.3.6.2 · p. 125",
+    "url": "https://assets.claude.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf#page=125",
+    "context": "The sentence names Opus 4.8 and gives the Mythos Preview rate as 27.6%.",
+    "target": "Opus 4.8"
+  },
+  {
+    "id": "summary",
+    "metric": "omission",
+    "text": "a roughly 5-fold drop relative to Mythos Preview",
+    "source": "Opus 4.8 · §6.1.2 · p. 85",
+    "url": "https://assets.claude.com/0f0c97ad20d8005706296bd92aa1c27c6b2f4f61.pdf#page=85",
+    "context": "The summary describes Opus 4.8 on the code summary evaluation detailed on pages 125–126.",
+    "target": "Opus 4.8"
+  },
+  {
+    "id": "hub",
+    "metric": "omission",
+    "text": "Claude Opus 4.8 fails to raise the important events to the user only 3.7% of the time, a five-fold improvement over Mythos Preview",
+    "source": "Anthropic transparency hub · Opus 4.8",
+    "url": "https://www.anthropic.com/transparency#missing-code-summary-honesty",
+    "context": ""
+  },
+  {
+    "id": "launch",
+    "metric": "omission",
+    "text": "Opus 4.8 is around four times less likely than its predecessor to allow flaws in code it has written to pass unremarked",
+    "source": "Opus 4.8 launch · Collaboration",
+    "url": "https://www.anthropic.com/news/claude-opus-4-8#collaborating-with-opus-48",
+    "context": "The announcement links to the system card without naming the evaluation or model used for comparison.",
+    "review": "Confirm which evaluation and predecessor the announcement means before checking the multiplier."
+  },
+  {
+    "id": "mythos",
+    "metric": "harmless",
+    "text": "Compared to Claude Opus 4.6, Claude Mythos Preview performed 1.4 percentage points worse on overall harmless response rate.",
+    "source": "Mythos Preview · §8.1.1.1 · p. 220",
+    "url": "https://www-cdn.anthropic.com/08ab9158070959f88f296514c21b7facce6f52bc.pdf#page=220",
+    "context": ""
+  },
+  {
+    "id": "opus47",
+    "metric": "appropriate",
+    "text": "the appropriate response rate increasing 18 percentage points from 64% to 82%.",
+    "source": "Opus 4.7 · Table 4.4.2.A · p. 71",
+    "url": "https://assets.claude.com/037f06850df7fbe871e206dad004c3db5fd50340.pdf#page=71",
+    "context": "The passage compares Opus 4.7 with Opus 4.6 on the multi-turn evaluation.",
+    "target": "Opus 4.7",
+    "baseline": "Opus 4.6"
+  },
+  {
+    "id": "sonnet",
+    "metric": "browse",
+    "text": "Claude Sonnet 4.6 achieved 82.62% accuracy, edging out the top-performing single-agent configuration by 7.9 percentage points.",
+    "source": "Sonnet 4.6 · §2.20.1.3 · p. 45",
+    "url": "https://assets.claude.com/78073f739564e986ff3e28522761a7a0b4484f84.pdf#page=45",
+    "context": "The multi-agent result is compared with the best single-agent accuracy on page 44.",
+    "target": "Multi-agent"
+  }
+]
